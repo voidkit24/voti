@@ -1,101 +1,79 @@
-import React, { useState } from 'react';
-import { Indicator } from '@/types/contracts';
-import { CyberCard } from '@/components/common/CyberCard';
-import { defangIndicator, formatTimeAgo } from '@/lib/utils';
-import { Server, Copy, Check } from 'lucide-react';
+'use client';
 
-interface C2TrackerWidgetProps {
-  indicators: Indicator[];
-  onInvestigate: (ioc: string) => void;
-}
+import React from 'react';
+import { Server } from 'lucide-react';
+import { fetchIndicators } from '@/lib/api';
+import { usePolledQuery } from '@/lib/hooks';
+import { defangIndicator, feedName, formatTimeAgo, fmtNum } from '@/lib/utils';
+import { CopyButton } from '@/components/common/CopyButton';
+import { DemoBadge, WidgetStatus } from '@/components/common/WidgetStatus';
+import type { WidgetProps } from './types';
 
-export function C2TrackerWidget({ indicators, onInvestigate }: C2TrackerWidgetProps) {
-  const [copiedId, setCopiedId] = useState<string | null>(null);
-
-  // Filter only active C2 indicators
-  const c2Nodes = indicators.filter(
-    (i) =>
-      i.threat_type.toLowerCase().includes('c2') ||
-      i.threat_type.toLowerCase().includes('botnet') ||
-      i.source === 'feodo_tracker'
+/** Botnet C2 alert list: verified command-and-control nodes, newest first. */
+export function C2TrackerWidget({ refreshToken, onInvestigate }: WidgetProps) {
+  const { data, isLive, error, loading } = usePolledQuery(
+    (signal) => fetchIndicators({ threat_type: 'botnet_c2', limit: 100 }, signal),
+    'c2',
+    30_000,
+    refreshToken,
   );
-
-  const copyFirewallRule = (ip: string, id: string) => {
-    const cmd = `iptables -A INPUT -s ${ip} -j DROP && iptables -A OUTPUT -d ${ip} -j DROP`;
-    navigator.clipboard.writeText(cmd);
-    setCopiedId(id);
-    setTimeout(() => setCopiedId(null), 1500);
-  };
+  const nodes = (data?.indicators ?? []).filter((i) => i.type === 'ipv4' || i.type === 'ipv6' || i.type === 'domain');
 
   return (
-    <CyberCard
-      title="Active C2 Controller Nodes"
-      subtitle="Verified Botnet Command & Control Infrastructure"
-      badge="CRITICAL C2"
-      accentTop={false}
-    >
-      <div className="space-y-2 overflow-y-auto max-h-[380px] pr-1">
-        {c2Nodes.length === 0 ? (
-          <div className="py-6 text-center text-zinc-500 font-mono text-xs">
-            No active C2 nodes currently identified in stream.
-          </div>
+    <div className="flex flex-col gap-2 h-full min-h-0">
+      <div className="flex items-center justify-between font-mono text-[11px] text-zinc-500">
+        <span>
+          {fmtNum(data?.total ?? 0)} C2 indicators indexed · showing {nodes.length} newest nodes
+        </span>
+        <DemoBadge show={!!data && !isLive} />
+      </div>
+      <div className="flex-1 min-h-0 overflow-auto space-y-1.5 pr-1">
+        {error ? (
+          <WidgetStatus kind="error">{error}</WidgetStatus>
+        ) : !data && loading ? (
+          <WidgetStatus kind="loading">Loading C2 infrastructure...</WidgetStatus>
+        ) : nodes.length === 0 ? (
+          <WidgetStatus kind="empty">No botnet C2 nodes currently indexed.</WidgetStatus>
         ) : (
-          c2Nodes.map((node) => {
-            const defanged = defangIndicator(node.value);
-            const port = node.context?.port || 443;
-            const country = node.context?.country || 'GLOBAL';
-            const isCopied = copiedId === node.id;
-
+          nodes.map((node) => {
+            const isIP = node.type !== 'domain';
+            const bin = node.type === 'ipv6' ? 'ip6tables' : 'iptables';
+            const block = isIP
+              ? `${bin} -A INPUT -s ${node.value} -j DROP\n${bin} -A OUTPUT -d ${node.value} -j DROP`
+              : `# Sinkhole at your resolver (unbound):\nlocal-zone: "${node.value}" always_nxdomain`;
+            const online = node.context.status === 'online';
             return (
               <div
                 key={node.id}
-                className="p-2.5 bg-[#08060f] border border-red-950/60 hover:border-red-500/40 transition-all flex items-center justify-between gap-3 group"
+                className="p-2 bg-void-deep border border-red-950/70 hover:border-red-500/40 flex items-center justify-between gap-3 transition-colors"
               >
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 bg-red-950/50 border border-red-500/30 flex items-center justify-center text-red-400">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-8 h-8 shrink-0 bg-red-950/50 border border-red-500/30 flex items-center justify-center text-red-400">
                     <Server className="w-4 h-4" />
                   </div>
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <span className="font-mono text-xs font-bold text-zinc-200 select-all">
-                        {defanged}
-                      </span>
-                      <span className="font-mono text-[10px] text-zinc-500">
-                        :{port}
-                      </span>
-                      <span className="px-1 py-0.2 bg-zinc-900 border border-zinc-800 text-[9px] font-mono text-zinc-400">
-                        {country}
-                      </span>
+                  <div className="min-w-0 font-mono">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span className="text-xs font-bold text-zinc-200 truncate">{defangIndicator(node.value, node.type)}</span>
+                      {node.context.port ? <span className="text-[10px] text-zinc-500">:{node.context.port}</span> : null}
+                      {node.context.country && (
+                        <span className="px-1 border border-zinc-800 bg-zinc-900 text-[9px] text-zinc-400">{node.context.country}</span>
+                      )}
+                      {online && <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" title="Online" />}
                     </div>
-                    <div className="flex items-center gap-2 mt-0.5">
-                      <span className="font-mono text-[10px] font-semibold text-red-400 uppercase">
-                        {node.malware_family}
-                      </span>
-                      <span className="text-zinc-600 text-[10px]">•</span>
-                      <span className="font-mono text-[10px] text-zinc-500">
-                        {formatTimeAgo(node.last_seen)}
+                    <div className="flex items-center gap-2 text-[10px]">
+                      <span className="font-semibold text-red-400 uppercase truncate">{node.malware_family || 'Unattributed'}</span>
+                      <span className="text-zinc-600">·</span>
+                      <span className="text-zinc-500 whitespace-nowrap">
+                        {feedName(node.source)} · {formatTimeAgo(node.last_seen)}
                       </span>
                     </div>
                   </div>
                 </div>
-
-                <div className="flex items-center gap-2">
-                  <button
-                    onClick={() => copyFirewallRule(node.value, node.id)}
-                    className="flex items-center gap-1 px-2 py-1 bg-black/60 hover:bg-[#1a0f18] border border-zinc-800 hover:border-red-500/50 text-[10px] font-mono text-zinc-300 transition-colors"
-                    title="Copy iptables Drop Rule"
-                  >
-                    {isCopied ? (
-                      <Check className="w-3 h-3 text-emerald-400" />
-                    ) : (
-                      <Copy className="w-3 h-3 text-zinc-400" />
-                    )}
-                    <span className="hidden sm:inline">Block Rule</span>
-                  </button>
-
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <CopyButton text={block} label="Block" title="Copy block rule" />
                   <button
                     onClick={() => onInvestigate(node.value)}
-                    className="px-2 py-1 bg-[#161028] hover:bg-[#a855f7]/30 border border-[#a855f7]/40 text-[#c084fc] text-[10px] font-mono uppercase tracking-wider transition-colors"
+                    className="px-2 py-1 border border-violet-dim hover:border-violet-neon hover:bg-violet-neon/20 text-telemetry text-[10px] font-mono uppercase tracking-wider"
                   >
                     Triage
                   </button>
@@ -105,6 +83,6 @@ export function C2TrackerWidget({ indicators, onInvestigate }: C2TrackerWidgetPr
           })
         )}
       </div>
-    </CyberCard>
+    </div>
   );
 }

@@ -1,0 +1,2283 @@
+{
+ "_comment": "Generated from the Go engine's embedded offline dataset (backend/internal/collector/fixtures). IOCs use RFC 5737 / RFC 2606 documentation ranges only.",
+ "stats": {
+  "status": "offline",
+  "uptime_seconds": 0,
+  "memory_allocated_mb": 0.74,
+  "goroutines_active": 6,
+  "total_indicators_indexed": 120,
+  "total_cves_indexed": 20,
+  "feeds": [
+   {
+    "name": "cisa_kev",
+    "status": "offline",
+    "last_sync": "2026-09-25T00:14:01Z",
+    "count": 20,
+    "sync_duration_ms": 0
+   },
+   {
+    "name": "threatfox",
+    "status": "offline",
+    "last_sync": "2026-09-25T00:14:01Z",
+    "count": 40,
+    "sync_duration_ms": 1
+   },
+   {
+    "name": "urlhaus",
+    "status": "offline",
+    "last_sync": "2026-09-25T00:14:01Z",
+    "count": 35,
+    "sync_duration_ms": 0
+   },
+   {
+    "name": "feodo_tracker",
+    "status": "offline",
+    "last_sync": "2026-09-25T00:14:01Z",
+    "count": 25,
+    "sync_duration_ms": 0
+   }
+  ]
+ },
+ "indicators": [
+  {
+   "id": "ioc-feodo-192-0-2-106",
+   "value": "192.0.2.106",
+   "type": "ipv4",
+   "threat_type": "botnet_c2",
+   "malware_family": "Dridex",
+   "confidence": 100,
+   "severity": "critical",
+   "source": "feodo_tracker",
+   "first_seen": "2026-09-20T08:51:12Z",
+   "last_seen": "2026-09-25T00:00:00Z",
+   "tags": [
+    "c2",
+    "botnet",
+    "banking_trojan"
+   ],
+   "context": {
+    "port": 2222,
+    "asn": "AS14061",
+    "country": "NL",
+    "org": "DIGITALOCEAN-ASN",
+    "status": "online"
+   }
+  },
+  {
+   "id": "ioc-feodo-192-0-2-15",
+   "value": "192.0.2.15",
+   "type": "ipv4",
+   "threat_type": "botnet_c2",
+   "malware_family": "QakBot",
+   "confidence": 100,
+   "severity": "critical",
+   "source": "feodo_tracker",
+   "first_seen": "2026-09-20T10:15:00Z",
+   "last_seen": "2026-09-25T00:00:00Z",
+   "tags": [
+    "c2",
+    "botnet",
+    "banking_trojan"
+   ],
+   "context": {
+    "port": 443,
+    "asn": "AS13335",
+    "country": "US",
+    "org": "CLOUDFLARENET",
+    "status": "online"
+   }
+  },
+  {
+   "id": "ioc-feodo-192-0-2-211",
+   "value": "192.0.2.211",
+   "type": "ipv4",
+   "threat_type": "botnet_c2",
+   "malware_family": "TrickBot",
+   "confidence": 100,
+   "severity": "critical",
+   "source": "feodo_tracker",
+   "first_seen": "2026-09-13T02:13:22Z",
+   "last_seen": "2026-09-25T00:00:00Z",
+   "tags": [
+    "c2",
+    "botnet",
+    "banking_trojan"
+   ],
+   "context": {
+    "port": 8080,
+    "asn": "AS16276",
+    "country": "FR",
+    "org": "OVH",
+    "status": "online"
+   }
+  },
+  {
+   "id": "ioc-feodo-198-51-100-134",
+   "value": "198.51.100.134",
+   "type": "ipv4",
+   "threat_type": "botnet_c2",
+   "malware_family": "BazarLoader",
+   "confidence": 75,
+   "severity": "critical",
+   "source": "feodo_tracker",
+   "first_seen": "2026-09-19T10:00:50Z",
+   "last_seen": "2026-09-25T00:00:00Z",
+   "tags": [
+    "c2",
+    "botnet"
+   ],
+   "context": {
+    "port": 2222,
+    "asn": "AS20473",
+    "country": "SG",
+    "org": "AS-CHOOPA",
+    "status": "offline"
+   }
+  },
+  {
+   "id": "ioc-feodo-203-0-113-141",
+   "value": "203.0.113.141",
+   "type": "ipv4",
+   "threat_type": "botnet_c2",
+   "malware_family": "Pikabot",
+   "confidence": 100,
+   "severity": "critical",
+   "source": "feodo_tracker",
+   "first_seen": "2026-09-14T18:50:14Z",
+   "last_seen": "2026-09-25T00:00:00Z",
+   "tags": [
+    "c2",
+    "botnet"
+   ],
+   "context": {
+    "port": 8080,
+    "asn": "AS9009",
+    "country": "RO",
+    "org": "M247",
+    "status": "online"
+   }
+  },
+  {
+   "id": "ioc-feodo-203-0-113-57",
+   "value": "203.0.113.57",
+   "type": "ipv4",
+   "threat_type": "botnet_c2",
+   "malware_family": "Dridex",
+   "confidence": 100,
+   "severity": "critical",
+   "source": "feodo_tracker",
+   "first_seen": "2026-09-18T22:23:36Z",
+   "last_seen": "2026-09-25T00:00:00Z",
+   "tags": [
+    "c2",
+    "botnet",
+    "banking_trojan"
+   ],
+   "context": {
+    "port": 995,
+    "asn": "AS14061",
+    "country": "NL",
+    "org": "DIGITALOCEAN-ASN",
+    "status": "online"
+   }
+  },
+  {
+   "id": "ioc-feodo-203-0-113-99",
+   "value": "203.0.113.99",
+   "type": "ipv4",
+   "threat_type": "botnet_c2",
+   "malware_family": "QakBot",
+   "confidence": 100,
+   "severity": "critical",
+   "source": "feodo_tracker",
+   "first_seen": "2026-09-11T21:44:58Z",
+   "last_seen": "2026-09-25T00:00:00Z",
+   "tags": [
+    "c2",
+    "botnet",
+    "banking_trojan"
+   ],
+   "context": {
+    "port": 443,
+    "asn": "AS13335",
+    "country": "US",
+    "org": "CLOUDFLARENET",
+    "status": "online"
+   }
+  },
+  {
+   "id": "ioc-urlhaus-h607ac7be7e8b88f2",
+   "value": "https://cdn30.malware-delivery.example/bins/mozi.m",
+   "type": "url",
+   "threat_type": "payload_delivery",
+   "malware_family": "",
+   "confidence": 90,
+   "severity": "high",
+   "source": "urlhaus",
+   "first_seen": "2026-09-24T21:58:15Z",
+   "last_seen": "2026-09-24T23:58:00Z",
+   "tags": [
+    "gafgyt"
+   ],
+   "context": {
+    "status": "online"
+   }
+  },
+  {
+   "id": "ioc-threatfox-hcbb55033309c240f",
+   "value": "https://files-0.payload-host.test/dl/9dc02223.zip",
+   "type": "url",
+   "threat_type": "payload_delivery",
+   "malware_family": "AsyncRAT",
+   "confidence": 50,
+   "severity": "medium",
+   "source": "threatfox",
+   "first_seen": "2026-09-24T15:43:39Z",
+   "last_seen": "2026-09-24T15:43:39Z",
+   "tags": [
+    "asyncrat",
+    "zip"
+   ],
+   "context": {}
+  },
+  {
+   "id": "ioc-urlhaus-hf991d1587bf74e93",
+   "value": "http://cdn2.malware-delivery.example/bin.sh",
+   "type": "url",
+   "threat_type": "payload_delivery",
+   "malware_family": "",
+   "confidence": 90,
+   "severity": "high",
+   "source": "urlhaus",
+   "first_seen": "2026-09-24T05:45:30Z",
+   "last_seen": "2026-09-24T08:45:00Z",
+   "tags": [],
+   "context": {
+    "status": "online"
+   }
+  },
+  {
+   "id": "ioc-urlhaus-h90c35043e8faba39",
+   "value": "http://cdn26.malware-delivery.example/payload.dll",
+   "type": "url",
+   "threat_type": "payload_delivery",
+   "malware_family": "",
+   "confidence": 90,
+   "severity": "high",
+   "source": "urlhaus",
+   "first_seen": "2026-09-24T01:27:14Z",
+   "last_seen": "2026-09-24T04:27:00Z",
+   "tags": [],
+   "context": {
+    "status": "online"
+   }
+  },
+  {
+   "id": "ioc-threatfox-192-0-2-15",
+   "value": "192.0.2.15",
+   "type": "ipv4",
+   "threat_type": "botnet_c2",
+   "malware_family": "QakBot",
+   "confidence": 85,
+   "severity": "critical",
+   "source": "threatfox",
+   "first_seen": "2026-09-24T00:48:38Z",
+   "last_seen": "2026-09-24T00:48:38Z",
+   "tags": [
+    "c2",
+    "qakbot",
+    "blackbasta"
+   ],
+   "context": {
+    "port": 443
+   }
+  },
+  {
+   "id": "ioc-feodo-198-51-100-218",
+   "value": "198.51.100.218",
+   "type": "ipv4",
+   "threat_type": "botnet_c2",
+   "malware_family": "Emotet",
+   "confidence": 75,
+   "severity": "critical",
+   "source": "feodo_tracker",
+   "first_seen": "2026-09-07T06:08:30Z",
+   "last_seen": "2026-09-24T00:00:00Z",
+   "tags": [
+    "c2",
+    "botnet",
+    "banking_trojan"
+   ],
+   "context": {
+    "port": 8080,
+    "asn": "AS24940",
+    "country": "DE",
+    "org": "HETZNER-AS",
+    "status": "offline"
+   }
+  },
+  {
+   "id": "ioc-feodo-203-0-113-162",
+   "value": "203.0.113.162",
+   "type": "ipv4",
+   "threat_type": "botnet_c2",
+   "malware_family": "TrickBot",
+   "confidence": 100,
+   "severity": "critical",
+   "source": "feodo_tracker",
+   "first_seen": "2026-09-16T22:47:37Z",
+   "last_seen": "2026-09-24T00:00:00Z",
+   "tags": [
+    "c2",
+    "botnet",
+    "banking_trojan"
+   ],
+   "context": {
+    "port": 443,
+    "asn": "AS16276",
+    "country": "FR",
+    "org": "OVH",
+    "status": "online"
+   }
+  },
+  {
+   "id": "ioc-feodo-203-0-113-204",
+   "value": "203.0.113.204",
+   "type": "ipv4",
+   "threat_type": "botnet_c2",
+   "malware_family": "Dridex",
+   "confidence": 100,
+   "severity": "critical",
+   "source": "feodo_tracker",
+   "first_seen": "2026-09-10T23:09:03Z",
+   "last_seen": "2026-09-24T00:00:00Z",
+   "tags": [
+    "c2",
+    "botnet",
+    "banking_trojan"
+   ],
+   "context": {
+    "port": 2222,
+    "asn": "AS14061",
+    "country": "NL",
+    "org": "DIGITALOCEAN-ASN",
+    "status": "online"
+   }
+  },
+  {
+   "id": "ioc-urlhaus-h8d01d3c935eec18f",
+   "value": "http://198.51.100.179:22539/sshd",
+   "type": "url",
+   "threat_type": "payload_delivery",
+   "malware_family": "",
+   "confidence": 90,
+   "severity": "high",
+   "source": "urlhaus",
+   "first_seen": "2026-09-23T17:29:30Z",
+   "last_seen": "2026-09-23T20:29:00Z",
+   "tags": [
+    "asyncrat",
+    "exe"
+   ],
+   "context": {
+    "status": "online"
+   }
+  },
+  {
+   "id": "ioc-urlhaus-h335867a71a16a704",
+   "value": "http://203.0.113.39:41896/sshd",
+   "type": "url",
+   "threat_type": "payload_delivery",
+   "malware_family": "",
+   "confidence": 90,
+   "severity": "high",
+   "source": "urlhaus",
+   "first_seen": "2026-09-23T08:48:47Z",
+   "last_seen": "2026-09-23T11:48:00Z",
+   "tags": [
+    "smokeloader",
+    "exe"
+   ],
+   "context": {
+    "status": "online"
+   }
+  },
+  {
+   "id": "ioc-threatfox-h1bf8097507e48064",
+   "value": "remcos-e78810.c2-panel.example",
+   "type": "domain",
+   "threat_type": "payload_delivery",
+   "malware_family": "Remcos",
+   "confidence": 75,
+   "severity": "high",
+   "source": "threatfox",
+   "first_seen": "2026-09-23T06:04:27Z",
+   "last_seen": "2026-09-23T06:04:27Z",
+   "tags": [
+    "remcos",
+    "domain"
+   ],
+   "context": {}
+  },
+  {
+   "id": "ioc-threatfox-198-51-100-212",
+   "value": "198.51.100.212",
+   "type": "ipv4",
+   "threat_type": "botnet_c2",
+   "malware_family": "Agent Tesla",
+   "confidence": 75,
+   "severity": "critical",
+   "source": "threatfox",
+   "first_seen": "2026-09-23T04:02:42Z",
+   "last_seen": "2026-09-23T04:02:42Z",
+   "tags": [
+    "c2",
+    "agent tesla"
+   ],
+   "context": {
+    "port": 4444
+   }
+  },
+  {
+   "id": "ioc-threatfox-9287e236363ff0dc46eba9164816422f67bdbd79f813e1582e8fcb4025753c69",
+   "value": "9287e236363ff0dc46eba9164816422f67bdbd79f813e1582e8fcb4025753c69",
+   "type": "sha256",
+   "threat_type": "malware_payload",
+   "malware_family": "Cobalt Strike",
+   "confidence": 100,
+   "severity": "high",
+   "source": "threatfox",
+   "first_seen": "2026-09-23T02:12:51Z",
+   "last_seen": "2026-09-23T02:12:51Z",
+   "tags": [
+    "cobalt strike",
+    "exe"
+   ],
+   "context": {}
+  },
+  {
+   "id": "ioc-feodo-192-0-2-169",
+   "value": "192.0.2.169",
+   "type": "ipv4",
+   "threat_type": "botnet_c2",
+   "malware_family": "Emotet",
+   "confidence": 100,
+   "severity": "critical",
+   "source": "feodo_tracker",
+   "first_seen": "2026-09-17T15:34:48Z",
+   "last_seen": "2026-09-23T00:00:00Z",
+   "tags": [
+    "c2",
+    "botnet",
+    "banking_trojan"
+   ],
+   "context": {
+    "port": 443,
+    "asn": "AS24940",
+    "country": "DE",
+    "org": "HETZNER-AS",
+    "status": "online"
+   }
+  },
+  {
+   "id": "ioc-feodo-192-0-2-64",
+   "value": "192.0.2.64",
+   "type": "ipv4",
+   "threat_type": "botnet_c2",
+   "malware_family": "TrickBot",
+   "confidence": 100,
+   "severity": "critical",
+   "source": "feodo_tracker",
+   "first_seen": "2026-09-11T12:40:50Z",
+   "last_seen": "2026-09-23T00:00:00Z",
+   "tags": [
+    "c2",
+    "botnet",
+    "banking_trojan"
+   ],
+   "context": {
+    "port": 443,
+    "asn": "AS16276",
+    "country": "FR",
+    "org": "OVH",
+    "status": "online"
+   }
+  },
+  {
+   "id": "ioc-feodo-192-0-2-85",
+   "value": "192.0.2.85",
+   "type": "ipv4",
+   "threat_type": "botnet_c2",
+   "malware_family": "BazarLoader",
+   "confidence": 100,
+   "severity": "critical",
+   "source": "feodo_tracker",
+   "first_seen": "2026-09-12T12:25:51Z",
+   "last_seen": "2026-09-23T00:00:00Z",
+   "tags": [
+    "c2",
+    "botnet"
+   ],
+   "context": {
+    "port": 995,
+    "asn": "AS20473",
+    "country": "SG",
+    "org": "AS-CHOOPA",
+    "status": "online"
+   }
+  },
+  {
+   "id": "ioc-feodo-198-51-100-71",
+   "value": "198.51.100.71",
+   "type": "ipv4",
+   "threat_type": "botnet_c2",
+   "malware_family": "Emotet",
+   "confidence": 75,
+   "severity": "critical",
+   "source": "feodo_tracker",
+   "first_seen": "2026-09-13T22:13:48Z",
+   "last_seen": "2026-09-23T00:00:00Z",
+   "tags": [
+    "c2",
+    "botnet",
+    "banking_trojan"
+   ],
+   "context": {
+    "port": 8080,
+    "asn": "AS24940",
+    "country": "DE",
+    "org": "HETZNER-AS",
+    "status": "offline"
+   }
+  },
+  {
+   "id": "ioc-threatfox-be3b6f4cbef174ae058ae62c541ebc02c6efc9bc8a1ca1a8f8110b0535dc97a6",
+   "value": "be3b6f4cbef174ae058ae62c541ebc02c6efc9bc8a1ca1a8f8110b0535dc97a6",
+   "type": "sha256",
+   "threat_type": "malware_payload",
+   "malware_family": "Remcos",
+   "confidence": 100,
+   "severity": "high",
+   "source": "threatfox",
+   "first_seen": "2026-09-22T23:58:15Z",
+   "last_seen": "2026-09-22T23:58:15Z",
+   "tags": [
+    "remcos",
+    "exe"
+   ],
+   "context": {}
+  },
+  {
+   "id": "ioc-threatfox-h487b8fb0e9f6a1c8",
+   "value": "lumma-stealer-6aa003.c2-panel.example",
+   "type": "domain",
+   "threat_type": "payload_delivery",
+   "malware_family": "Lumma Stealer",
+   "confidence": 100,
+   "severity": "high",
+   "source": "threatfox",
+   "first_seen": "2026-09-22T23:29:05Z",
+   "last_seen": "2026-09-22T23:29:05Z",
+   "tags": [
+    "lumma stealer",
+    "domain"
+   ],
+   "context": {}
+  },
+  {
+   "id": "ioc-urlhaus-hf0d638223fe37dfd",
+   "value": "http://cdn22.malware-delivery.example/bin.sh",
+   "type": "url",
+   "threat_type": "payload_delivery",
+   "malware_family": "",
+   "confidence": 90,
+   "severity": "high",
+   "source": "urlhaus",
+   "first_seen": "2026-09-22T20:06:50Z",
+   "last_seen": "2026-09-22T23:06:00Z",
+   "tags": [
+    "gafgyt"
+   ],
+   "context": {
+    "status": "online"
+   }
+  },
+  {
+   "id": "ioc-threatfox-hc0fdc91a33d0d9e2",
+   "value": "https://files-1.payload-host.test/dl/bb82030d.zip",
+   "type": "url",
+   "threat_type": "payload_delivery",
+   "malware_family": "Remcos",
+   "confidence": 100,
+   "severity": "high",
+   "source": "threatfox",
+   "first_seen": "2026-09-22T22:37:08Z",
+   "last_seen": "2026-09-22T22:37:08Z",
+   "tags": [
+    "remcos",
+    "zip"
+   ],
+   "context": {}
+  },
+  {
+   "id": "ioc-threatfox-he5b10800bafd4758",
+   "value": "asyncrat-f0b8e8.c2-panel.example",
+   "type": "domain",
+   "threat_type": "botnet_c2",
+   "malware_family": "AsyncRAT",
+   "confidence": 100,
+   "severity": "critical",
+   "source": "threatfox",
+   "first_seen": "2026-09-22T22:13:06Z",
+   "last_seen": "2026-09-22T22:13:06Z",
+   "tags": [
+    "c2",
+    "asyncrat",
+    "domain"
+   ],
+   "context": {}
+  },
+  {
+   "id": "ioc-threatfox-hb0127061c97ecc3b",
+   "value": "mirai-7f175c.c2-panel.example",
+   "type": "domain",
+   "threat_type": "botnet_c2",
+   "malware_family": "Mirai",
+   "confidence": 75,
+   "severity": "critical",
+   "source": "threatfox",
+   "first_seen": "2026-09-22T19:28:35Z",
+   "last_seen": "2026-09-22T19:28:35Z",
+   "tags": [
+    "c2",
+    "mirai",
+    "domain"
+   ],
+   "context": {}
+  },
+  {
+   "id": "ioc-threatfox-192-0-2-226",
+   "value": "192.0.2.226",
+   "type": "ipv4",
+   "threat_type": "botnet_c2",
+   "malware_family": "Cobalt Strike",
+   "confidence": 100,
+   "severity": "critical",
+   "source": "threatfox",
+   "first_seen": "2026-09-22T18:59:24Z",
+   "last_seen": "2026-09-22T18:59:24Z",
+   "tags": [
+    "c2",
+    "cobalt strike"
+   ],
+   "context": {
+    "port": 443
+   }
+  },
+  {
+   "id": "ioc-threatfox-805c7573e528b2ecfcdf55cbbce236d9",
+   "value": "805c7573e528b2ecfcdf55cbbce236d9",
+   "type": "md5",
+   "threat_type": "malware_payload",
+   "malware_family": "Mirai",
+   "confidence": 75,
+   "severity": "high",
+   "source": "threatfox",
+   "first_seen": "2026-09-22T14:04:37Z",
+   "last_seen": "2026-09-22T14:04:37Z",
+   "tags": [
+    "mirai"
+   ],
+   "context": {}
+  },
+  {
+   "id": "ioc-threatfox-ha5db2bbf12ce10cd",
+   "value": "mirai-25f682.c2-panel.example",
+   "type": "domain",
+   "threat_type": "botnet_c2",
+   "malware_family": "Mirai",
+   "confidence": 50,
+   "severity": "high",
+   "source": "threatfox",
+   "first_seen": "2026-09-22T13:01:27Z",
+   "last_seen": "2026-09-22T13:01:27Z",
+   "tags": [
+    "c2",
+    "mirai",
+    "domain"
+   ],
+   "context": {}
+  },
+  {
+   "id": "ioc-urlhaus-h5dd7f9f5e6037b3d",
+   "value": "http://cdn18.malware-delivery.example/arm7",
+   "type": "url",
+   "threat_type": "payload_delivery",
+   "malware_family": "",
+   "confidence": 90,
+   "severity": "high",
+   "source": "urlhaus",
+   "first_seen": "2026-09-22T06:10:15Z",
+   "last_seen": "2026-09-22T09:10:00Z",
+   "tags": [],
+   "context": {
+    "status": "online"
+   }
+  },
+  {
+   "id": "ioc-threatfox-e1d461d34e9bbf77518f712083f704cc5b34774f213b1a101cdb983138c52b84",
+   "value": "e1d461d34e9bbf77518f712083f704cc5b34774f213b1a101cdb983138c52b84",
+   "type": "sha256",
+   "threat_type": "malware_payload",
+   "malware_family": "Agent Tesla",
+   "confidence": 100,
+   "severity": "high",
+   "source": "threatfox",
+   "first_seen": "2026-09-22T08:34:17Z",
+   "last_seen": "2026-09-22T08:34:17Z",
+   "tags": [
+    "agent tesla",
+    "exe"
+   ],
+   "context": {}
+  },
+  {
+   "id": "ioc-threatfox-bde45dc5928c30af3c5b6282349bf995",
+   "value": "bde45dc5928c30af3c5b6282349bf995",
+   "type": "md5",
+   "threat_type": "malware_payload",
+   "malware_family": "Lumma Stealer",
+   "confidence": 75,
+   "severity": "high",
+   "source": "threatfox",
+   "first_seen": "2026-09-22T05:38:24Z",
+   "last_seen": "2026-09-22T05:38:24Z",
+   "tags": [
+    "lumma stealer"
+   ],
+   "context": {}
+  },
+  {
+   "id": "ioc-threatfox-h179edd8759896110",
+   "value": "agent-tesla-79b98f.c2-panel.example",
+   "type": "domain",
+   "threat_type": "payload_delivery",
+   "malware_family": "Agent Tesla",
+   "confidence": 100,
+   "severity": "high",
+   "source": "threatfox",
+   "first_seen": "2026-09-22T03:45:59Z",
+   "last_seen": "2026-09-22T03:45:59Z",
+   "tags": [
+    "agent tesla",
+    "domain"
+   ],
+   "context": {}
+  },
+  {
+   "id": "ioc-feodo-192-0-2-127",
+   "value": "192.0.2.127",
+   "type": "ipv4",
+   "threat_type": "botnet_c2",
+   "malware_family": "IcedID",
+   "confidence": 100,
+   "severity": "critical",
+   "source": "feodo_tracker",
+   "first_seen": "2026-09-07T06:06:18Z",
+   "last_seen": "2026-09-22T00:00:00Z",
+   "tags": [
+    "c2",
+    "botnet",
+    "banking_trojan"
+   ],
+   "context": {
+    "port": 443,
+    "asn": "AS14618",
+    "country": "US",
+    "org": "AMAZON-AES",
+    "status": "online"
+   }
+  },
+  {
+   "id": "ioc-feodo-192-0-2-148",
+   "value": "192.0.2.148",
+   "type": "ipv4",
+   "threat_type": "botnet_c2",
+   "malware_family": "QakBot",
+   "confidence": 100,
+   "severity": "critical",
+   "source": "feodo_tracker",
+   "first_seen": "2026-09-18T23:41:19Z",
+   "last_seen": "2026-09-22T00:00:00Z",
+   "tags": [
+    "c2",
+    "botnet",
+    "banking_trojan"
+   ],
+   "context": {
+    "port": 443,
+    "asn": "AS13335",
+    "country": "US",
+    "org": "CLOUDFLARENET",
+    "status": "online"
+   }
+  },
+  {
+   "id": "ioc-feodo-198-51-100-155",
+   "value": "198.51.100.155",
+   "type": "ipv4",
+   "threat_type": "botnet_c2",
+   "malware_family": "Dridex",
+   "confidence": 75,
+   "severity": "critical",
+   "source": "feodo_tracker",
+   "first_seen": "2026-09-06T16:33:33Z",
+   "last_seen": "2026-09-22T00:00:00Z",
+   "tags": [
+    "c2",
+    "botnet",
+    "banking_trojan"
+   ],
+   "context": {
+    "port": 995,
+    "asn": "AS14061",
+    "country": "NL",
+    "org": "DIGITALOCEAN-ASN",
+    "status": "offline"
+   }
+  },
+  {
+   "id": "ioc-feodo-198-51-100-92",
+   "value": "198.51.100.92",
+   "type": "ipv4",
+   "threat_type": "botnet_c2",
+   "malware_family": "Pikabot",
+   "confidence": 75,
+   "severity": "critical",
+   "source": "feodo_tracker",
+   "first_seen": "2026-09-12T19:07:29Z",
+   "last_seen": "2026-09-22T00:00:00Z",
+   "tags": [
+    "c2",
+    "botnet"
+   ],
+   "context": {
+    "port": 443,
+    "asn": "AS9009",
+    "country": "RO",
+    "org": "M247",
+    "status": "offline"
+   }
+  },
+  {
+   "id": "ioc-threatfox-198-51-100-170",
+   "value": "198.51.100.170",
+   "type": "ipv4",
+   "threat_type": "botnet_c2",
+   "malware_family": "Cobalt Strike",
+   "confidence": 75,
+   "severity": "critical",
+   "source": "threatfox",
+   "first_seen": "2026-09-21T21:54:49Z",
+   "last_seen": "2026-09-21T21:54:49Z",
+   "tags": [
+    "c2",
+    "cobalt strike"
+   ],
+   "context": {
+    "port": 4444
+   }
+  },
+  {
+   "id": "ioc-threatfox-hcec9cfab1e214d89",
+   "value": "lumma-stealer-af327a.c2-panel.example",
+   "type": "domain",
+   "threat_type": "payload_delivery",
+   "malware_family": "Lumma Stealer",
+   "confidence": 50,
+   "severity": "medium",
+   "source": "threatfox",
+   "first_seen": "2026-09-21T19:53:05Z",
+   "last_seen": "2026-09-21T19:53:05Z",
+   "tags": [
+    "lumma stealer",
+    "domain"
+   ],
+   "context": {}
+  },
+  {
+   "id": "ioc-threatfox-7fc5cb6de35524cbcc1158283262245e",
+   "value": "7fc5cb6de35524cbcc1158283262245e",
+   "type": "md5",
+   "threat_type": "malware_payload",
+   "malware_family": "ClearFake",
+   "confidence": 75,
+   "severity": "high",
+   "source": "threatfox",
+   "first_seen": "2026-09-21T15:41:50Z",
+   "last_seen": "2026-09-21T15:41:50Z",
+   "tags": [
+    "clearfake"
+   ],
+   "context": {}
+  },
+  {
+   "id": "ioc-threatfox-ha4ecd24e134083ec",
+   "value": "asyncrat-8b5363.c2-panel.example",
+   "type": "domain",
+   "threat_type": "botnet_c2",
+   "malware_family": "AsyncRAT",
+   "confidence": 100,
+   "severity": "critical",
+   "source": "threatfox",
+   "first_seen": "2026-09-21T15:11:00Z",
+   "last_seen": "2026-09-21T15:11:00Z",
+   "tags": [
+    "c2",
+    "asyncrat",
+    "domain"
+   ],
+   "context": {}
+  },
+  {
+   "id": "ioc-threatfox-hd0c32b40e7b7fd15",
+   "value": "https://files-2.payload-host.test/dl/6ca202c8.zip",
+   "type": "url",
+   "threat_type": "payload_delivery",
+   "malware_family": "ClearFake",
+   "confidence": 100,
+   "severity": "high",
+   "source": "threatfox",
+   "first_seen": "2026-09-21T05:04:16Z",
+   "last_seen": "2026-09-21T05:04:16Z",
+   "tags": [
+    "clearfake",
+    "zip"
+   ],
+   "context": {}
+  },
+  {
+   "id": "ioc-urlhaus-hc8154c7e4bf216a4",
+   "value": "http://192.0.2.151:6343/x86_64",
+   "type": "url",
+   "threat_type": "payload_delivery",
+   "malware_family": "",
+   "confidence": 90,
+   "severity": "high",
+   "source": "urlhaus",
+   "first_seen": "2026-09-21T00:58:19Z",
+   "last_seen": "2026-09-21T03:58:00Z",
+   "tags": [
+    "smokeloader",
+    "exe"
+   ],
+   "context": {
+    "status": "online"
+   }
+  },
+  {
+   "id": "ioc-urlhaus-h1085daeadf970d3f",
+   "value": "http://198.51.100.221:11242/x86_64",
+   "type": "url",
+   "threat_type": "payload_delivery",
+   "malware_family": "",
+   "confidence": 90,
+   "severity": "high",
+   "source": "urlhaus",
+   "first_seen": "2026-09-21T00:54:54Z",
+   "last_seen": "2026-09-21T03:54:00Z",
+   "tags": [
+    "mirai",
+    "elf",
+    "mips"
+   ],
+   "context": {
+    "status": "online"
+   }
+  },
+  {
+   "id": "ioc-feodo-192-0-2-190",
+   "value": "192.0.2.190",
+   "type": "ipv4",
+   "threat_type": "botnet_c2",
+   "malware_family": "Pikabot",
+   "confidence": 100,
+   "severity": "critical",
+   "source": "feodo_tracker",
+   "first_seen": "2026-09-15T17:53:16Z",
+   "last_seen": "2026-09-21T00:00:00Z",
+   "tags": [
+    "c2",
+    "botnet"
+   ],
+   "context": {
+    "port": 443,
+    "asn": "AS9009",
+    "country": "RO",
+    "org": "M247",
+    "status": "online"
+   }
+  },
+  {
+   "id": "ioc-feodo-198-51-100-113",
+   "value": "198.51.100.113",
+   "type": "ipv4",
+   "threat_type": "botnet_c2",
+   "malware_family": "TrickBot",
+   "confidence": 75,
+   "severity": "critical",
+   "source": "feodo_tracker",
+   "first_seen": "2026-09-17T19:36:49Z",
+   "last_seen": "2026-09-21T00:00:00Z",
+   "tags": [
+    "c2",
+    "botnet",
+    "banking_trojan"
+   ],
+   "context": {
+    "port": 443,
+    "asn": "AS16276",
+    "country": "FR",
+    "org": "OVH",
+    "status": "offline"
+   }
+  },
+  {
+   "id": "ioc-feodo-198-51-100-176",
+   "value": "198.51.100.176",
+   "type": "ipv4",
+   "threat_type": "botnet_c2",
+   "malware_family": "IcedID",
+   "confidence": 75,
+   "severity": "critical",
+   "source": "feodo_tracker",
+   "first_seen": "2026-09-19T20:16:16Z",
+   "last_seen": "2026-09-21T00:00:00Z",
+   "tags": [
+    "c2",
+    "botnet",
+    "banking_trojan"
+   ],
+   "context": {
+    "port": 995,
+    "asn": "AS14618",
+    "country": "US",
+    "org": "AMAZON-AES",
+    "status": "offline"
+   }
+  },
+  {
+   "id": "ioc-feodo-198-51-100-197",
+   "value": "198.51.100.197",
+   "type": "ipv4",
+   "threat_type": "botnet_c2",
+   "malware_family": "QakBot",
+   "confidence": 75,
+   "severity": "critical",
+   "source": "feodo_tracker",
+   "first_seen": "2026-09-05T13:22:38Z",
+   "last_seen": "2026-09-21T00:00:00Z",
+   "tags": [
+    "c2",
+    "botnet",
+    "banking_trojan"
+   ],
+   "context": {
+    "port": 995,
+    "asn": "AS13335",
+    "country": "US",
+    "org": "CLOUDFLARENET",
+    "status": "offline"
+   }
+  },
+  {
+   "id": "ioc-feodo-203-0-113-120",
+   "value": "203.0.113.120",
+   "type": "ipv4",
+   "threat_type": "botnet_c2",
+   "malware_family": "Emotet",
+   "confidence": 100,
+   "severity": "critical",
+   "source": "feodo_tracker",
+   "first_seen": "2026-09-14T20:57:39Z",
+   "last_seen": "2026-09-21T00:00:00Z",
+   "tags": [
+    "c2",
+    "botnet",
+    "banking_trojan"
+   ],
+   "context": {
+    "port": 443,
+    "asn": "AS24940",
+    "country": "DE",
+    "org": "HETZNER-AS",
+    "status": "online"
+   }
+  },
+  {
+   "id": "ioc-feodo-203-0-113-183",
+   "value": "203.0.113.183",
+   "type": "ipv4",
+   "threat_type": "botnet_c2",
+   "malware_family": "BazarLoader",
+   "confidence": 100,
+   "severity": "critical",
+   "source": "feodo_tracker",
+   "first_seen": "2026-09-02T05:20:52Z",
+   "last_seen": "2026-09-21T00:00:00Z",
+   "tags": [
+    "c2",
+    "botnet"
+   ],
+   "context": {
+    "port": 443,
+    "asn": "AS20473",
+    "country": "SG",
+    "org": "AS-CHOOPA",
+    "status": "online"
+   }
+  },
+  {
+   "id": "ioc-feodo-203-0-113-78",
+   "value": "203.0.113.78",
+   "type": "ipv4",
+   "threat_type": "botnet_c2",
+   "malware_family": "IcedID",
+   "confidence": 100,
+   "severity": "critical",
+   "source": "feodo_tracker",
+   "first_seen": "2026-09-14T20:25:57Z",
+   "last_seen": "2026-09-21T00:00:00Z",
+   "tags": [
+    "c2",
+    "botnet",
+    "banking_trojan"
+   ],
+   "context": {
+    "port": 443,
+    "asn": "AS14618",
+    "country": "US",
+    "org": "AMAZON-AES",
+    "status": "online"
+   }
+  },
+  {
+   "id": "ioc-urlhaus-h5fd5407d85753b4d",
+   "value": "http://cdn14.malware-delivery.example/update.exe",
+   "type": "url",
+   "threat_type": "payload_delivery",
+   "malware_family": "",
+   "confidence": 90,
+   "severity": "high",
+   "source": "urlhaus",
+   "first_seen": "2026-09-20T21:09:32Z",
+   "last_seen": "2026-09-20T23:09:00Z",
+   "tags": [
+    "gafgyt"
+   ],
+   "context": {
+    "status": "online"
+   }
+  },
+  {
+   "id": "ioc-threatfox-192-0-2-205",
+   "value": "192.0.2.205",
+   "type": "ipv4",
+   "threat_type": "botnet_c2",
+   "malware_family": "Mirai",
+   "confidence": 100,
+   "severity": "critical",
+   "source": "threatfox",
+   "first_seen": "2026-09-20T23:06:48Z",
+   "last_seen": "2026-09-20T23:06:48Z",
+   "tags": [
+    "c2",
+    "mirai"
+   ],
+   "context": {
+    "port": 8443
+   }
+  },
+  {
+   "id": "ioc-threatfox-dc2655a3ab8a854987bf5c657493be7a415e70f2218b2ac72104f2e1729feec8",
+   "value": "dc2655a3ab8a854987bf5c657493be7a415e70f2218b2ac72104f2e1729feec8",
+   "type": "sha256",
+   "threat_type": "malware_payload",
+   "malware_family": "Mirai",
+   "confidence": 100,
+   "severity": "high",
+   "source": "threatfox",
+   "first_seen": "2026-09-20T22:05:41Z",
+   "last_seen": "2026-09-20T22:05:41Z",
+   "tags": [
+    "mirai",
+    "exe"
+   ],
+   "context": {}
+  },
+  {
+   "id": "ioc-urlhaus-h4cb22c7b6dbe6062",
+   "value": "http://192.0.2.67:13839/i",
+   "type": "url",
+   "threat_type": "payload_delivery",
+   "malware_family": "",
+   "confidence": 90,
+   "severity": "high",
+   "source": "urlhaus",
+   "first_seen": "2026-09-20T14:07:42Z",
+   "last_seen": "2026-09-20T17:07:00Z",
+   "tags": [
+    "asyncrat",
+    "exe"
+   ],
+   "context": {
+    "status": "online"
+   }
+  },
+  {
+   "id": "ioc-threatfox-198-51-100-191",
+   "value": "198.51.100.191",
+   "type": "ipv4",
+   "threat_type": "botnet_c2",
+   "malware_family": "ClearFake",
+   "confidence": 100,
+   "severity": "critical",
+   "source": "threatfox",
+   "first_seen": "2026-09-20T11:39:13Z",
+   "last_seen": "2026-09-20T11:39:13Z",
+   "tags": [
+    "c2",
+    "clearfake"
+   ],
+   "context": {
+    "port": 50050
+   }
+  },
+  {
+   "id": "ioc-threatfox-203-0-113-198",
+   "value": "203.0.113.198",
+   "type": "ipv4",
+   "threat_type": "botnet_c2",
+   "malware_family": "Lumma Stealer",
+   "confidence": 100,
+   "severity": "critical",
+   "source": "threatfox",
+   "first_seen": "2026-09-20T02:43:59Z",
+   "last_seen": "2026-09-20T02:43:59Z",
+   "tags": [
+    "c2",
+    "lumma stealer"
+   ],
+   "context": {
+    "port": 4444
+   }
+  },
+  {
+   "id": "ioc-threatfox-he40aabe7f1274096",
+   "value": "sliver-82396a.c2-panel.example",
+   "type": "domain",
+   "threat_type": "botnet_c2",
+   "malware_family": "Sliver",
+   "confidence": 100,
+   "severity": "critical",
+   "source": "threatfox",
+   "first_seen": "2026-09-20T01:45:56Z",
+   "last_seen": "2026-09-20T01:45:56Z",
+   "tags": [
+    "c2",
+    "sliver",
+    "domain"
+   ],
+   "context": {}
+  },
+  {
+   "id": "ioc-threatfox-c4f3fcd90585a86210ce24d0605023f277ef8a62c11b34a112ebb2fb45e1040f",
+   "value": "c4f3fcd90585a86210ce24d0605023f277ef8a62c11b34a112ebb2fb45e1040f",
+   "type": "sha256",
+   "threat_type": "malware_payload",
+   "malware_family": "Lumma Stealer",
+   "confidence": 100,
+   "severity": "high",
+   "source": "threatfox",
+   "first_seen": "2026-09-20T01:16:26Z",
+   "last_seen": "2026-09-20T01:16:26Z",
+   "tags": [
+    "lumma stealer",
+    "exe"
+   ],
+   "context": {}
+  },
+  {
+   "id": "ioc-threatfox-hd08830ba315b8610",
+   "value": "cobalt-strike-56f892.c2-panel.example",
+   "type": "domain",
+   "threat_type": "payload_delivery",
+   "malware_family": "Cobalt Strike",
+   "confidence": 75,
+   "severity": "high",
+   "source": "threatfox",
+   "first_seen": "2026-09-20T00:49:23Z",
+   "last_seen": "2026-09-20T00:49:23Z",
+   "tags": [
+    "cobalt strike",
+    "domain"
+   ],
+   "context": {}
+  },
+  {
+   "id": "ioc-threatfox-b1565820a5cdac40e0520d23f9d0b1497f240ddc51d72eac6423d97d952d444f",
+   "value": "b1565820a5cdac40e0520d23f9d0b1497f240ddc51d72eac6423d97d952d444f",
+   "type": "sha256",
+   "threat_type": "malware_payload",
+   "malware_family": "AsyncRAT",
+   "confidence": 100,
+   "severity": "high",
+   "source": "threatfox",
+   "first_seen": "2026-09-19T22:13:44Z",
+   "last_seen": "2026-09-19T22:13:44Z",
+   "tags": [
+    "asyncrat",
+    "exe"
+   ],
+   "context": {}
+  },
+  {
+   "id": "ioc-threatfox-192-0-2-184",
+   "value": "192.0.2.184",
+   "type": "ipv4",
+   "threat_type": "botnet_c2",
+   "malware_family": "Remcos",
+   "confidence": 75,
+   "severity": "critical",
+   "source": "threatfox",
+   "first_seen": "2026-09-19T21:52:16Z",
+   "last_seen": "2026-09-19T21:52:16Z",
+   "tags": [
+    "c2",
+    "remcos"
+   ],
+   "context": {
+    "port": 50050
+   }
+  },
+  {
+   "id": "ioc-threatfox-ha7897dac8e58306d",
+   "value": "https://files-3.payload-host.test/dl/011e39ef.zip",
+   "type": "url",
+   "threat_type": "payload_delivery",
+   "malware_family": "Lumma Stealer",
+   "confidence": 100,
+   "severity": "high",
+   "source": "threatfox",
+   "first_seen": "2026-09-19T20:36:17Z",
+   "last_seen": "2026-09-19T20:36:17Z",
+   "tags": [
+    "lumma stealer",
+    "zip"
+   ],
+   "context": {}
+  },
+  {
+   "id": "ioc-urlhaus-h529366fdaa06ae1b",
+   "value": "http://cdn6.malware-delivery.example/payload.dll",
+   "type": "url",
+   "threat_type": "payload_delivery",
+   "malware_family": "",
+   "confidence": 90,
+   "severity": "high",
+   "source": "urlhaus",
+   "first_seen": "2026-09-19T12:40:24Z",
+   "last_seen": "2026-09-19T15:40:00Z",
+   "tags": [
+    "gafgyt"
+   ],
+   "context": {
+    "status": "online"
+   }
+  },
+  {
+   "id": "ioc-threatfox-b553339fdb69e1f66895541c6a094ac9",
+   "value": "b553339fdb69e1f66895541c6a094ac9",
+   "type": "md5",
+   "threat_type": "malware_payload",
+   "malware_family": "Agent Tesla",
+   "confidence": 75,
+   "severity": "high",
+   "source": "threatfox",
+   "first_seen": "2026-09-19T12:47:19Z",
+   "last_seen": "2026-09-19T12:47:19Z",
+   "tags": [
+    "agent tesla"
+   ],
+   "context": {}
+  },
+  {
+   "id": "ioc-urlhaus-h6a8365fff5b5323d",
+   "value": "http://203.0.113.237:26776/i",
+   "type": "url",
+   "threat_type": "payload_delivery",
+   "malware_family": "",
+   "confidence": 90,
+   "severity": "high",
+   "source": "urlhaus",
+   "first_seen": "2026-09-19T06:51:48Z",
+   "last_seen": "2026-09-19T09:51:00Z",
+   "tags": [
+    "mirai",
+    "elf",
+    "mips"
+   ],
+   "context": {
+    "status": "online"
+   }
+  },
+  {
+   "id": "ioc-threatfox-203-0-113-219",
+   "value": "203.0.113.219",
+   "type": "ipv4",
+   "threat_type": "botnet_c2",
+   "malware_family": "Sliver",
+   "confidence": 75,
+   "severity": "critical",
+   "source": "threatfox",
+   "first_seen": "2026-09-19T03:19:12Z",
+   "last_seen": "2026-09-19T03:19:12Z",
+   "tags": [
+    "c2",
+    "sliver"
+   ],
+   "context": {
+    "port": 443
+   }
+  },
+  {
+   "id": "ioc-urlhaus-h7d3b46bd056b331c",
+   "value": "https://203.0.113.165:11474/invoice.zip",
+   "type": "url",
+   "threat_type": "payload_delivery",
+   "malware_family": "",
+   "confidence": 90,
+   "severity": "high",
+   "source": "urlhaus",
+   "first_seen": "2026-09-18T20:58:25Z",
+   "last_seen": "2026-09-18T23:58:00Z",
+   "tags": [
+    "mirai",
+    "elf",
+    "mips"
+   ],
+   "context": {
+    "status": "online"
+   }
+  },
+  {
+   "id": "ioc-threatfox-h5e6de65d5eca6097",
+   "value": "clearfake-f451a6.c2-panel.example",
+   "type": "domain",
+   "threat_type": "botnet_c2",
+   "malware_family": "ClearFake",
+   "confidence": 50,
+   "severity": "high",
+   "source": "threatfox",
+   "first_seen": "2026-09-18T20:33:50Z",
+   "last_seen": "2026-09-18T20:33:50Z",
+   "tags": [
+    "c2",
+    "clearfake",
+    "domain"
+   ],
+   "context": {}
+  },
+  {
+   "id": "ioc-urlhaus-h22b9f4e8289d62d7",
+   "value": "https://198.51.100.95:43039/invoice.zip",
+   "type": "url",
+   "threat_type": "payload_delivery",
+   "malware_family": "",
+   "confidence": 90,
+   "severity": "high",
+   "source": "urlhaus",
+   "first_seen": "2026-09-18T15:18:01Z",
+   "last_seen": "2026-09-18T18:18:00Z",
+   "tags": [
+    "smokeloader",
+    "exe"
+   ],
+   "context": {
+    "status": "online"
+   }
+  },
+  {
+   "id": "ioc-threatfox-4ff5a360d294c0a13a3d6435a9fea8a77ab38772fcaca0ecc260ae0fa0b3e730",
+   "value": "4ff5a360d294c0a13a3d6435a9fea8a77ab38772fcaca0ecc260ae0fa0b3e730",
+   "type": "sha256",
+   "threat_type": "malware_payload",
+   "malware_family": "ClearFake",
+   "confidence": 100,
+   "severity": "high",
+   "source": "threatfox",
+   "first_seen": "2026-09-18T17:20:18Z",
+   "last_seen": "2026-09-18T17:20:18Z",
+   "tags": [
+    "clearfake",
+    "exe"
+   ],
+   "context": {}
+  },
+  {
+   "id": "ioc-urlhaus-hfcf8f5f67ebb8b9e",
+   "value": "http://203.0.113.81:24332/x86_64",
+   "type": "url",
+   "threat_type": "payload_delivery",
+   "malware_family": "",
+   "confidence": 90,
+   "severity": "high",
+   "source": "urlhaus",
+   "first_seen": "2026-09-18T10:59:17Z",
+   "last_seen": "2026-09-18T13:59:00Z",
+   "tags": [
+    "32-bit",
+    "elf",
+    "arm"
+   ],
+   "context": {
+    "status": "online"
+   }
+  },
+  {
+   "id": "ioc-threatfox-hd0003d9c9320e22e",
+   "value": "remcos-ce66af.c2-panel.example",
+   "type": "domain",
+   "threat_type": "payload_delivery",
+   "malware_family": "Remcos",
+   "confidence": 100,
+   "severity": "high",
+   "source": "threatfox",
+   "first_seen": "2026-09-18T12:44:33Z",
+   "last_seen": "2026-09-18T12:44:33Z",
+   "tags": [
+    "remcos",
+    "domain"
+   ],
+   "context": {}
+  },
+  {
+   "id": "ioc-threatfox-hdac69bd06db778a5",
+   "value": "cobalt-strike-0ad52e.c2-panel.example",
+   "type": "domain",
+   "threat_type": "payload_delivery",
+   "malware_family": "Cobalt Strike",
+   "confidence": 50,
+   "severity": "medium",
+   "source": "threatfox",
+   "first_seen": "2026-09-18T11:51:27Z",
+   "last_seen": "2026-09-18T11:51:27Z",
+   "tags": [
+    "cobalt strike",
+    "domain"
+   ],
+   "context": {}
+  },
+  {
+   "id": "ioc-urlhaus-heb11dbba31e841a9",
+   "value": "https://cdn0.malware-delivery.example/bins/mozi.m",
+   "type": "url",
+   "threat_type": "payload_delivery",
+   "malware_family": "",
+   "confidence": 70,
+   "severity": "high",
+   "source": "urlhaus",
+   "first_seen": "2026-09-18T08:10:14Z",
+   "last_seen": "2026-09-18T08:10:14Z",
+   "tags": [
+    "mozi",
+    "elf"
+   ],
+   "context": {
+    "status": "offline"
+   }
+  },
+  {
+   "id": "ioc-urlhaus-hf86fb9726a81f6be",
+   "value": "http://203.0.113.207:36405/i",
+   "type": "url",
+   "threat_type": "payload_delivery",
+   "malware_family": "",
+   "confidence": 90,
+   "severity": "high",
+   "source": "urlhaus",
+   "first_seen": "2026-09-18T03:54:41Z",
+   "last_seen": "2026-09-18T06:54:00Z",
+   "tags": [
+    "smokeloader",
+    "exe"
+   ],
+   "context": {
+    "status": "online"
+   }
+  },
+  {
+   "id": "ioc-threatfox-203-0-113-177",
+   "value": "203.0.113.177",
+   "type": "ipv4",
+   "threat_type": "botnet_c2",
+   "malware_family": "AsyncRAT",
+   "confidence": 100,
+   "severity": "critical",
+   "source": "threatfox",
+   "first_seen": "2026-09-18T04:06:14Z",
+   "last_seen": "2026-09-18T04:06:14Z",
+   "tags": [
+    "c2",
+    "asyncrat"
+   ],
+   "context": {
+    "port": 8443
+   }
+  },
+  {
+   "id": "ioc-threatfox-cff25c23f26644d88ae73bf720ada5922b6b54a57bb26ea3cef81f845d909aa7",
+   "value": "cff25c23f26644d88ae73bf720ada5922b6b54a57bb26ea3cef81f845d909aa7",
+   "type": "sha256",
+   "threat_type": "malware_payload",
+   "malware_family": "Sliver",
+   "confidence": 100,
+   "severity": "high",
+   "source": "threatfox",
+   "first_seen": "2026-09-18T01:59:08Z",
+   "last_seen": "2026-09-18T01:59:08Z",
+   "tags": [
+    "sliver",
+    "exe"
+   ],
+   "context": {}
+  },
+  {
+   "id": "ioc-threatfox-h53138d10399ba59e",
+   "value": "clearfake-cc89a0.c2-panel.example",
+   "type": "domain",
+   "threat_type": "botnet_c2",
+   "malware_family": "ClearFake",
+   "confidence": 75,
+   "severity": "critical",
+   "source": "threatfox",
+   "first_seen": "2026-09-18T00:41:02Z",
+   "last_seen": "2026-09-18T00:41:02Z",
+   "tags": [
+    "c2",
+    "clearfake",
+    "domain"
+   ],
+   "context": {}
+  },
+  {
+   "id": "ioc-urlhaus-hf11c5b76706424a6",
+   "value": "http://192.0.2.109:62004/sshd",
+   "type": "url",
+   "threat_type": "payload_delivery",
+   "malware_family": "",
+   "confidence": 90,
+   "severity": "high",
+   "source": "urlhaus",
+   "first_seen": "2026-09-17T23:46:01Z",
+   "last_seen": "2026-09-17T23:46:01Z",
+   "tags": [
+    "mirai",
+    "elf",
+    "mips"
+   ],
+   "context": {
+    "status": "online"
+   }
+  },
+  {
+   "id": "ioc-urlhaus-h1fc49ec0b6dc5419",
+   "value": "https://cdn20.malware-delivery.example/bins/mozi.m",
+   "type": "url",
+   "threat_type": "payload_delivery",
+   "malware_family": "",
+   "confidence": 70,
+   "severity": "high",
+   "source": "urlhaus",
+   "first_seen": "2026-09-17T22:51:25Z",
+   "last_seen": "2026-09-17T22:51:25Z",
+   "tags": [
+    "emotet",
+    "doc"
+   ],
+   "context": {
+    "status": "offline"
+   }
+  },
+  {
+   "id": "ioc-urlhaus-h2e40f2a7dd9facc0",
+   "value": "http://cdn8.malware-delivery.example/arm7",
+   "type": "url",
+   "threat_type": "payload_delivery",
+   "malware_family": "",
+   "confidence": 70,
+   "severity": "high",
+   "source": "urlhaus",
+   "first_seen": "2026-09-16T22:05:29Z",
+   "last_seen": "2026-09-16T22:05:29Z",
+   "tags": [
+    "mozi",
+    "elf"
+   ],
+   "context": {
+    "status": "offline"
+   }
+  },
+  {
+   "id": "ioc-urlhaus-hae91d55e22cc0ef0",
+   "value": "https://192.0.2.25:58302/invoice.zip",
+   "type": "url",
+   "threat_type": "payload_delivery",
+   "malware_family": "",
+   "confidence": 90,
+   "severity": "high",
+   "source": "urlhaus",
+   "first_seen": "2026-09-15T07:58:19Z",
+   "last_seen": "2026-09-15T10:58:00Z",
+   "tags": [
+    "32-bit",
+    "elf",
+    "arm"
+   ],
+   "context": {
+    "status": "online"
+   }
+  },
+  {
+   "id": "ioc-urlhaus-h9f7671522e34889e",
+   "value": "http://198.51.100.137:50329/i",
+   "type": "url",
+   "threat_type": "payload_delivery",
+   "malware_family": "",
+   "confidence": 90,
+   "severity": "high",
+   "source": "urlhaus",
+   "first_seen": "2026-09-15T00:44:27Z",
+   "last_seen": "2026-09-15T03:44:00Z",
+   "tags": [
+    "32-bit",
+    "elf",
+    "arm"
+   ],
+   "context": {
+    "status": "online"
+   }
+  },
+  {
+   "id": "ioc-urlhaus-h90c320bc65d2a69c",
+   "value": "http://192.0.2.193:24676/load.ps1",
+   "type": "url",
+   "threat_type": "payload_delivery",
+   "malware_family": "",
+   "confidence": 90,
+   "severity": "high",
+   "source": "urlhaus",
+   "first_seen": "2026-09-14T18:24:01Z",
+   "last_seen": "2026-09-14T21:24:00Z",
+   "tags": [
+    "32-bit",
+    "elf",
+    "arm"
+   ],
+   "context": {
+    "status": "online"
+   }
+  },
+  {
+   "id": "ioc-urlhaus-h1ae76f4de96284c3",
+   "value": "http://cdn34.malware-delivery.example/update.exe",
+   "type": "url",
+   "threat_type": "payload_delivery",
+   "malware_family": "",
+   "confidence": 90,
+   "severity": "high",
+   "source": "urlhaus",
+   "first_seen": "2026-09-14T15:23:02Z",
+   "last_seen": "2026-09-14T18:23:00Z",
+   "tags": [],
+   "context": {
+    "status": "online"
+   }
+  },
+  {
+   "id": "ioc-urlhaus-h6d9a777a66ed8964",
+   "value": "http://cdn4.malware-delivery.example/update.exe",
+   "type": "url",
+   "threat_type": "payload_delivery",
+   "malware_family": "",
+   "confidence": 70,
+   "severity": "high",
+   "source": "urlhaus",
+   "first_seen": "2026-09-14T17:20:49Z",
+   "last_seen": "2026-09-14T17:20:49Z",
+   "tags": [
+    "emotet",
+    "doc"
+   ],
+   "context": {
+    "status": "offline"
+   }
+  },
+  {
+   "id": "ioc-urlhaus-h551229d475d434fc",
+   "value": "http://cdn32.malware-delivery.example/bin.sh",
+   "type": "url",
+   "threat_type": "payload_delivery",
+   "malware_family": "",
+   "confidence": 70,
+   "severity": "high",
+   "source": "urlhaus",
+   "first_seen": "2026-09-14T16:35:58Z",
+   "last_seen": "2026-09-14T16:35:58Z",
+   "tags": [
+    "mozi",
+    "elf"
+   ],
+   "context": {
+    "status": "offline"
+   }
+  },
+  {
+   "id": "ioc-urlhaus-h87c0c61b30db28a6",
+   "value": "http://cdn12.malware-delivery.example/bin.sh",
+   "type": "url",
+   "threat_type": "payload_delivery",
+   "malware_family": "",
+   "confidence": 70,
+   "severity": "high",
+   "source": "urlhaus",
+   "first_seen": "2026-09-14T01:31:50Z",
+   "last_seen": "2026-09-14T01:31:50Z",
+   "tags": [
+    "emotet",
+    "doc"
+   ],
+   "context": {
+    "status": "offline"
+   }
+  },
+  {
+   "id": "ioc-urlhaus-hd523d08e434cb256",
+   "value": "http://cdn24.malware-delivery.example/update.exe",
+   "type": "url",
+   "threat_type": "payload_delivery",
+   "malware_family": "",
+   "confidence": 70,
+   "severity": "high",
+   "source": "urlhaus",
+   "first_seen": "2026-09-12T21:12:06Z",
+   "last_seen": "2026-09-12T21:12:06Z",
+   "tags": [
+    "mozi",
+    "elf"
+   ],
+   "context": {
+    "status": "offline"
+   }
+  },
+  {
+   "id": "ioc-urlhaus-h78c37b38da534338",
+   "value": "http://cdn16.malware-delivery.example/payload.dll",
+   "type": "url",
+   "threat_type": "payload_delivery",
+   "malware_family": "",
+   "confidence": 70,
+   "severity": "high",
+   "source": "urlhaus",
+   "first_seen": "2026-09-12T14:05:58Z",
+   "last_seen": "2026-09-12T14:05:58Z",
+   "tags": [
+    "mozi",
+    "elf"
+   ],
+   "context": {
+    "status": "offline"
+   }
+  },
+  {
+   "id": "ioc-urlhaus-h6c2ac57c34c52294",
+   "value": "https://cdn10.malware-delivery.example/bins/mozi.m",
+   "type": "url",
+   "threat_type": "payload_delivery",
+   "malware_family": "",
+   "confidence": 90,
+   "severity": "high",
+   "source": "urlhaus",
+   "first_seen": "2026-09-12T01:54:32Z",
+   "last_seen": "2026-09-12T04:54:00Z",
+   "tags": [],
+   "context": {
+    "status": "online"
+   }
+  },
+  {
+   "id": "ioc-urlhaus-h5d3062201a6c4a37",
+   "value": "http://198.51.100.53:23469/load.ps1",
+   "type": "url",
+   "threat_type": "payload_delivery",
+   "malware_family": "",
+   "confidence": 90,
+   "severity": "high",
+   "source": "urlhaus",
+   "first_seen": "2026-09-11T08:31:33Z",
+   "last_seen": "2026-09-11T11:31:00Z",
+   "tags": [
+    "mirai",
+    "elf",
+    "mips"
+   ],
+   "context": {
+    "status": "online"
+   }
+  },
+  {
+   "id": "ioc-urlhaus-h6dd7bb944dd3f8a6",
+   "value": "http://cdn28.malware-delivery.example/arm7",
+   "type": "url",
+   "threat_type": "payload_delivery",
+   "malware_family": "",
+   "confidence": 70,
+   "severity": "high",
+   "source": "urlhaus",
+   "first_seen": "2026-09-11T02:04:54Z",
+   "last_seen": "2026-09-11T02:04:54Z",
+   "tags": [
+    "emotet",
+    "doc"
+   ],
+   "context": {
+    "status": "offline"
+   }
+  },
+  {
+   "id": "ioc-urlhaus-h579bce8c76c6cba7",
+   "value": "http://203.0.113.123:43477/load.ps1",
+   "type": "url",
+   "threat_type": "payload_delivery",
+   "malware_family": "",
+   "confidence": 90,
+   "severity": "high",
+   "source": "urlhaus",
+   "first_seen": "2026-09-10T22:40:51Z",
+   "last_seen": "2026-09-10T23:40:00Z",
+   "tags": [
+    "asyncrat",
+    "exe"
+   ],
+   "context": {
+    "status": "online"
+   }
+  },
+  {
+   "id": "ioc-urlhaus-h4d1ede0ce9bd9999",
+   "value": "http://198.51.100.11:3604/x86_64",
+   "type": "url",
+   "threat_type": "payload_delivery",
+   "malware_family": "",
+   "confidence": 90,
+   "severity": "high",
+   "source": "urlhaus",
+   "first_seen": "2026-09-10T17:38:12Z",
+   "last_seen": "2026-09-10T20:38:00Z",
+   "tags": [
+    "asyncrat",
+    "exe"
+   ],
+   "context": {
+    "status": "online"
+   }
+  }
+ ],
+ "cves": [
+  {
+   "cve_id": "CVE-2026-71362",
+   "vendor": "Adobe",
+   "product": "Commerce and Magento",
+   "vulnerability_name": "Adobe Commerce and Magento Incorrect Authorization Vulnerability",
+   "date_added": "2026-09-24",
+   "short_description": "Adobe Commerce and Magento contains an incorrect authorization vulnerability that could allow an attacker to leverage this vulnerability to gain elevated access to sensitive resources without any user interaction.",
+   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+   "due_date": "2026-09-27",
+   "known_ransomware_campaign_use": "Unknown",
+   "notes": "https://helpx.adobe.com/security/products/magento/apsb26-92.html ; ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-71362"
+  },
+  {
+   "cve_id": "CVE-2026-5430",
+   "vendor": "WSO2",
+   "product": "Multiple Products",
+   "vulnerability_name": "WSO2 Multiple Products Path Traversal Vulnerability",
+   "date_added": "2026-09-24",
+   "short_description": "WSO2 API Control Plane, API Manager, Traffic Manager & Universal Gateway contain a path traversal vulnerability that could allow for unrestricted file upload and lead to remote code execution.",
+   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+   "due_date": "2026-09-27",
+   "known_ransomware_campaign_use": "Unknown",
+   "notes": "https://security.docs.wso2.com/en/latest/security-announcements/security-advisories/2026/WSO2-2026-5328/ ; ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-5430"
+  },
+  {
+   "cve_id": "CVE-2026-93952",
+   "vendor": "Arista",
+   "product": "VeloCloud Orchestrator",
+   "vulnerability_name": "Arista VeloCloud Orchestrator Improper Input Validation Vulnerability",
+   "date_added": "2026-09-22",
+   "short_description": "Arista VeloCloud Orchestrator (VCO) on-prem contains an improper input validation vulnerability that may allow a remote attacker to access privileged internal functionality and impact the VCO host. Successful exploitation may compromise the confidentiality, integrity, and availability of the orchestrator and data managed by the orchestrator.",
+   "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+   "due_date": "2026-09-25",
+   "known_ransomware_campaign_use": "Unknown",
+   "notes": "https://www.arista.com/en/support/advisories-notices/security-advisory/24765-security-advisory-0183 ; ; BOD 26-04: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk ; Forensics Triage Requirements: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk ; https://nvd.nist.gov/vuln/detail/CVE-2026-93952"
+  },
+  {
+   "cve_id": "CVE-2024-21413",
+   "vendor": "Microsoft",
+   "product": "Office Outlook",
+   "vulnerability_name": "Microsoft Outlook Improper Input Validation Vulnerability",
+   "date_added": "2025-02-06",
+   "short_description": "Microsoft Outlook contains an improper input validation vulnerability that allows for remote code execution. Successful exploitation of this vulnerability would allow an attacker to bypass the Office Protected View and open in editing mode rather than protected mode.",
+   "required_action": "Apply mitigations per vendor instructions or discontinue use of the product if mitigations are unavailable.",
+   "due_date": "2025-02-27",
+   "known_ransomware_campaign_use": "Unknown",
+   "notes": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-21413 ; https://nvd.nist.gov/vuln/detail/CVE-2024-21413"
+  },
+  {
+   "cve_id": "CVE-2024-3400",
+   "vendor": "Palo Alto Networks",
+   "product": "PAN-OS",
+   "vulnerability_name": "Palo Alto Networks PAN-OS Command Injection Vulnerability",
+   "date_added": "2024-04-12",
+   "short_description": "Palo Alto Networks PAN-OS GlobalProtect feature contains a command injection vulnerability that allows an unauthenticated attacker to execute commands with root privileges on the firewall.",
+   "required_action": "Apply mitigations per vendor instructions as they become available. Otherwise, users with vulnerable versions of affected devices should enable Threat Prevention IDs available from the vendor. See the vendor bulletin for more details and a patch release schedule.",
+   "due_date": "2024-04-19",
+   "known_ransomware_campaign_use": "Known",
+   "notes": "https://security.paloaltonetworks.com/CVE-2024-3400 ;   https://nvd.nist.gov/vuln/detail/CVE-2024-3400"
+  },
+  {
+   "cve_id": "CVE-2024-1709",
+   "vendor": "ConnectWise",
+   "product": "ScreenConnect",
+   "vulnerability_name": "ConnectWise ScreenConnect Authentication Bypass Vulnerability",
+   "date_added": "2024-02-22",
+   "short_description": "ConnectWise ScreenConnect contains an authentication bypass vulnerability that allows an attacker with network access to the management interface to create a new, administrator-level account on affected devices.",
+   "required_action": "Apply mitigations per vendor instructions or discontinue use of the product if mitigations are unavailable.",
+   "due_date": "2024-02-29",
+   "known_ransomware_campaign_use": "Known",
+   "notes": "https://www.connectwise.com/company/trust/security-bulletins/connectwise-screenconnect-23.9.8; https://nvd.nist.gov/vuln/detail/CVE-2024-1709"
+  },
+  {
+   "cve_id": "CVE-2024-21762",
+   "vendor": "Fortinet",
+   "product": "FortiOS",
+   "vulnerability_name": "Fortinet FortiOS Out-of-Bound Write Vulnerability",
+   "date_added": "2024-02-09",
+   "short_description": "Fortinet FortiOS contains an out-of-bound write vulnerability that allows a remote unauthenticated attacker to execute code or commands via specially crafted HTTP requests.",
+   "required_action": "Apply mitigations per vendor instructions or discontinue use of the product if mitigations are unavailable.",
+   "due_date": "2024-02-16",
+   "known_ransomware_campaign_use": "Known",
+   "notes": "https://fortiguard.fortinet.com/psirt/FG-IR-24-015 ;   https://nvd.nist.gov/vuln/detail/CVE-2024-21762"
+  },
+  {
+   "cve_id": "CVE-2023-46805",
+   "vendor": "Ivanti",
+   "product": "Connect Secure and Policy Secure",
+   "vulnerability_name": "Ivanti Connect Secure and Policy Secure Authentication Bypass Vulnerability",
+   "date_added": "2024-01-10",
+   "short_description": "Ivanti Connect Secure (ICS, formerly known as Pulse Connect Secure) and Ivanti Policy Secure gateways contain an authentication bypass vulnerability in the web component that allows an attacker to access restricted resources by bypassing control checks. This vulnerability can be leveraged in conjunction with CVE-2024-21887, a command injection vulnerability.",
+   "required_action": "Apply mitigations per vendor instructions or discontinue use of the product if mitigations are unavailable.",
+   "due_date": "2024-01-22",
+   "known_ransomware_campaign_use": "Known",
+   "notes": "Please apply mitigations per vendor instructions. For more information, please see: https://forums.ivanti.com/s/article/KB-CVE-2023-46805-Authentication-Bypass-CVE-2024-21887-Command-Injection-for-Ivanti-Connect-Secure-and-Ivanti-Policy-Secure-Gateways?language=en_US ;  https://nvd.nist.gov/vuln/detail/CVE-2023-46805"
+  },
+  {
+   "cve_id": "CVE-2023-4966",
+   "vendor": "Citrix",
+   "product": "NetScaler ADC and NetScaler Gateway",
+   "vulnerability_name": "Citrix NetScaler ADC and NetScaler Gateway Buffer Overflow Vulnerability",
+   "date_added": "2023-10-18",
+   "short_description": "Citrix NetScaler ADC and NetScaler Gateway contain a buffer overflow vulnerability that allows for sensitive information disclosure when configured as a Gateway (VPN virtual server, ICA Proxy, CVPN, RDP Proxy) or AAA virtual server.",
+   "required_action": "Apply mitigations and kill all active and persistent sessions per vendor instructions [https://www.netscaler.com/blog/news/cve-2023-4966-critical-security-update-now-available-for-netscaler-adc-and-netscaler-gateway/] OR discontinue use of the product if mitigations are unavailable.",
+   "due_date": "2023-11-08",
+   "known_ransomware_campaign_use": "Known",
+   "notes": "https://www.netscaler.com/blog/news/cve-2023-4966-critical-security-update-now-available-for-netscaler-adc-and-netscaler-gateway/, https://support.citrix.com/article/CTX579459/netscaler-adc-and-netscaler-gateway-security-bulletin-for-cve20234966-and-cve20234967 ;  https://nvd.nist.gov/vuln/detail/CVE-2023-4966"
+  },
+  {
+   "cve_id": "CVE-2023-20198",
+   "vendor": "Cisco",
+   "product": "IOS XE Web UI",
+   "vulnerability_name": "Cisco IOS XE Web UI Privilege Escalation Vulnerability",
+   "date_added": "2023-10-16",
+   "short_description": "Cisco IOS XE Web UI contains a privilege escalation vulnerability in the web user interface that could allow a remote, unauthenticated attacker to create an account with privilege level 15 access. The attacker can then use that account to gain control of the affected device.",
+   "required_action": "Verify that instances of Cisco IOS XE Web UI are in compliance with BOD 23-02 and apply mitigations per vendor instructions. For affected products (Cisco IOS XE Web UI exposed to the internet or to untrusted networks), follow vendor instructions to determine if a system may have been compromised and immediately report positive findings to CISA.",
+   "due_date": "2023-10-20",
+   "known_ransomware_campaign_use": "Unknown",
+   "notes": "https://www.cisco.com/c/en/us/support/docs/ios-nx-os-software/ios-xe-dublin-17121/221128-software-fix-availability-for-cisco-ios.html;  https://nvd.nist.gov/vuln/detail/CVE-2023-20198"
+  },
+  {
+   "cve_id": "CVE-2023-22515",
+   "vendor": "Atlassian",
+   "product": "Confluence Data Center and Server",
+   "vulnerability_name": "Atlassian Confluence Data Center and Server Broken Access Control Vulnerability",
+   "date_added": "2023-10-05",
+   "short_description": "Atlassian Confluence Data Center and Server contains a broken access control vulnerability that allows an attacker to create unauthorized Confluence administrator accounts and access Confluence.",
+   "required_action": "Apply mitigations per vendor instructions or discontinue use of the product if mitigations are unavailable. Check all affected Confluence instances for evidence of compromise per vendor instructions and report any positive findings to CISA.",
+   "due_date": "2023-10-13",
+   "known_ransomware_campaign_use": "Known",
+   "notes": "https://confluence.atlassian.com/security/cve-2023-22515-privilege-escalation-vulnerability-in-confluence-data-center-and-server-1295682276.html;  https://nvd.nist.gov/vuln/detail/CVE-2023-22515"
+  },
+  {
+   "cve_id": "CVE-2023-3519",
+   "vendor": "Citrix",
+   "product": "NetScaler ADC and NetScaler Gateway",
+   "vulnerability_name": "Citrix NetScaler ADC and NetScaler Gateway Code Injection Vulnerability",
+   "date_added": "2023-07-19",
+   "short_description": "Citrix NetScaler ADC and NetScaler Gateway contains a code injection vulnerability that allows for unauthenticated remote code execution.",
+   "required_action": "Apply mitigations per vendor instructions or discontinue use of the product if mitigations are unavailable.",
+   "due_date": "2023-08-09",
+   "known_ransomware_campaign_use": "Known",
+   "notes": "https://support.citrix.com/article/CTX561482/citrix-adc-and-citrix-gateway-security-bulletin-for-cve20233519-cve20233466-cve20233467;  https://nvd.nist.gov/vuln/detail/CVE-2023-3519"
+  },
+  {
+   "cve_id": "CVE-2023-34362",
+   "vendor": "Progress",
+   "product": "MOVEit Transfer",
+   "vulnerability_name": "Progress MOVEit Transfer SQL Injection Vulnerability",
+   "date_added": "2023-06-02",
+   "short_description": "Progress MOVEit Transfer contains a SQL injection vulnerability that could allow an unauthenticated attacker to gain unauthorized access to MOVEit Transfer's database. Depending on the database engine being used (MySQL, Microsoft SQL Server, or Azure SQL), an attacker may be able to infer information about the structure and contents of the database in addition to executing SQL statements that alter or delete database elements.",
+   "required_action": "Apply updates per vendor instructions.",
+   "due_date": "2023-06-23",
+   "known_ransomware_campaign_use": "Known",
+   "notes": "This CVE has a CISA AA located here: https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-158a. Please see the AA for associated IOCs. Additional information is available at: https://community.progress.com/s/article/MOVEit-Transfer-Critical-Vulnerability-31May2023.;  https://nvd.nist.gov/vuln/detail/CVE-2023-34362"
+  },
+  {
+   "cve_id": "CVE-2022-30190",
+   "vendor": "Microsoft",
+   "product": "Windows",
+   "vulnerability_name": "Microsoft Windows Support Diagnostic Tool (MSDT) Remote Code Execution Vulnerability",
+   "date_added": "2022-06-14",
+   "short_description": "A remote code execution vulnerability exists when MSDT is called using the URL protocol from a calling application such as Word. An attacker who successfully exploits this vulnerability can run code with the privileges of the calling application.",
+   "required_action": "Apply updates per vendor instructions.",
+   "due_date": "2022-07-05",
+   "known_ransomware_campaign_use": "Known",
+   "notes": "https://nvd.nist.gov/vuln/detail/CVE-2022-30190"
+  },
+  {
+   "cve_id": "CVE-2017-0144",
+   "vendor": "Microsoft",
+   "product": "SMBv1",
+   "vulnerability_name": "Microsoft SMBv1 Remote Code Execution Vulnerability",
+   "date_added": "2022-02-10",
+   "short_description": "The SMBv1 server in multiple Microsoft Windows versions allows remote attackers to execute arbitrary code via crafted packets.",
+   "required_action": "Apply updates per vendor instructions.",
+   "due_date": "2022-08-10",
+   "known_ransomware_campaign_use": "Known",
+   "notes": "https://nvd.nist.gov/vuln/detail/CVE-2017-0144"
+  },
+  {
+   "cve_id": "CVE-2021-44228",
+   "vendor": "Apache",
+   "product": "Log4j2",
+   "vulnerability_name": "Apache Log4j2 Remote Code Execution Vulnerability",
+   "date_added": "2021-12-10",
+   "short_description": "Apache Log4j2 contains a vulnerability where JNDI features do not protect against attacker-controlled JNDI-related endpoints, allowing for remote code execution.",
+   "required_action": "For all affected software assets for which updates exist, the only acceptable remediation actions are: 1) Apply updates; OR 2) remove affected assets from agency networks. Temporary mitigations using one of the measures provided at https://www.cisa.gov/uscert/ed-22-02-apache-log4j-recommended-mitigation-measures are only acceptable until updates are available.",
+   "due_date": "2021-12-24",
+   "known_ransomware_campaign_use": "Known",
+   "notes": "https://nvd.nist.gov/vuln/detail/CVE-2021-44228"
+  },
+  {
+   "cve_id": "CVE-2021-34527",
+   "vendor": "Microsoft",
+   "product": "Windows",
+   "vulnerability_name": "Microsoft Windows Print Spooler Remote Code Execution Vulnerability",
+   "date_added": "2021-11-03",
+   "short_description": "Microsoft Windows Print Spooler contains an unspecified vulnerability due to the Windows Print Spooler service improperly performing privileged file operations. Successful exploitation allows an attacker to perform remote code execution with SYSTEM privileges. The vulnerability is also known under the moniker of PrintNightmare.",
+   "required_action": "Apply updates per vendor instructions.",
+   "due_date": "2022-05-03",
+   "known_ransomware_campaign_use": "Known",
+   "notes": "Reference CISA's ED 21-04 (https://www.cisa.gov/news-events/directives/ed-21-04-mitigate-windows-print-spooler-service-vulnerability) for further guidance and requirements. Note: The due date for addressing this vulnerability aligns with the requirements outlined in ED 21-04. https://nvd.nist.gov/vuln/detail/CVE-2021-34527"
+  },
+  {
+   "cve_id": "CVE-2021-26855",
+   "vendor": "Microsoft",
+   "product": "Exchange Server",
+   "vulnerability_name": "Microsoft Exchange Server Remote Code Execution Vulnerability",
+   "date_added": "2021-11-03",
+   "short_description": "Microsoft Exchange Server contains an unspecified vulnerability that allows for remote code execution. This vulnerability is part of the ProxyLogon exploit chain.",
+   "required_action": "Apply updates per vendor instructions.",
+   "due_date": "2022-05-03",
+   "known_ransomware_campaign_use": "Known",
+   "notes": "Reference CISA's ED 21-02 (https://www.cisa.gov/news-events/directives/ed-21-02-mitigate-microsoft-exchange-premises-product-vulnerabilities) for further guidance and requirements. Note: The due date for addressing this vulnerability aligns with the requirements outlined in ED 21-02. https://nvd.nist.gov/vuln/detail/CVE-2021-26855"
+  },
+  {
+   "cve_id": "CVE-2020-1472",
+   "vendor": "Microsoft",
+   "product": "Netlogon",
+   "vulnerability_name": "Microsoft Netlogon Privilege Escalation Vulnerability",
+   "date_added": "2021-11-03",
+   "short_description": "Microsoft's Netlogon Remote Protocol (MS-NRPC) contains a privilege escalation vulnerability when an attacker establishes a vulnerable Netlogon secure channel connection to a domain controller. An attacker who successfully exploits the vulnerability could run a specially crafted application on a device on the network. The vulnerability is also known under the moniker of Zerologon.",
+   "required_action": "Apply updates per vendor instructions.",
+   "due_date": "2022-05-03",
+   "known_ransomware_campaign_use": "Known",
+   "notes": "Reference CISA's ED 20-04 (https://www.cisa.gov/news-events/directives/ed-20-04-mitigate-netlogon-elevation-privilege-vulnerability-august-2020-patch-tuesday) for further guidance and requirements. Note: The due date for addressing this vulnerability aligns with the requirements outlined in ED 20-04. https://nvd.nist.gov/vuln/detail/CVE-2020-1472"
+  },
+  {
+   "cve_id": "CVE-2019-19781",
+   "vendor": "Citrix",
+   "product": "Application Delivery Controller (ADC), Gateway, and SD-WAN WANOP Appliance",
+   "vulnerability_name": "Citrix ADC, Gateway, and SD-WAN WANOP Appliance Code Execution Vulnerability",
+   "date_added": "2021-11-03",
+   "short_description": "Citrix ADC, Citrix Gateway, and multiple Citrix SD-WAN WANOP appliance models contain an unspecified vulnerability that could allow an unauthenticated attacker to perform code execution.",
+   "required_action": "Apply updates per vendor instructions.",
+   "due_date": "2022-05-03",
+   "known_ransomware_campaign_use": "Known",
+   "notes": "https://nvd.nist.gov/vuln/detail/CVE-2019-19781"
+  }
+ ],
+ "malware": {
+  "total": 65,
+  "families": [
+   {
+    "name": "ClearFake",
+    "count": 6
+   },
+   {
+    "name": "Lumma Stealer",
+    "count": 6
+   },
+   {
+    "name": "AsyncRAT",
+    "count": 5
+   },
+   {
+    "name": "Cobalt Strike",
+    "count": 5
+   },
+   {
+    "name": "Mirai",
+    "count": 5
+   },
+   {
+    "name": "QakBot",
+    "count": 5
+   },
+   {
+    "name": "Remcos",
+    "count": 5
+   },
+   {
+    "name": "Agent Tesla",
+    "count": 4
+   },
+   {
+    "name": "Dridex",
+    "count": 4
+   },
+   {
+    "name": "Emotet",
+    "count": 4
+   }
+  ]
+ }
+}

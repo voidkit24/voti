@@ -1,235 +1,114 @@
-import React, { useState } from 'react';
-import {
-  useDashboardStore,
-  AVAILABLE_WIDGETS,
-  PresetType,
-} from '@/store/useDashboardStore';
-import {
-  SlidersHorizontal,
-  X,
-  Download,
-  Upload,
-  RotateCcw,
-  Check,
-  Eye,
-  EyeOff,
-} from 'lucide-react';
+'use client';
 
-interface LayoutConfigModalProps {
-  isOpen: boolean;
-  onClose: () => void;
-}
+import React, { useRef, useState } from 'react';
+import { Check, Download, FileUp, RotateCcw, SlidersHorizontal, Upload } from 'lucide-react';
+import { cn } from '@/lib/utils';
+import { PRESETS, PresetName, WIDGET_BY_ID } from '@/lib/widgets';
+import { useLayoutStore } from '@/store/useLayoutStore';
+import { CopyButton } from '@/components/common/CopyButton';
+import { Modal } from './Modal';
 
-export function LayoutConfigModal({ isOpen, onClose }: LayoutConfigModalProps) {
-  const {
-    currentPreset,
-    setPreset,
-    visibleWidgets,
-    toggleWidget,
-    resetLayout,
-    exportLayoutJson,
-    importLayoutJson,
-  } = useDashboardStore();
+const MAX_IMPORT_BYTES = 64 * 1024;
 
+/** Layout presets plus JSON export (file download) and import (file or paste). */
+export function LayoutConfigModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
+  const currentPreset = useLayoutStore((s) => s.currentPreset);
+  const { setPreset, exportLayoutJson, importLayoutJson, resetToDefault } = useLayoutStore.getState();
   const [importText, setImportText] = useState('');
-  const [copiedExport, setCopiedExport] = useState(false);
-  const [importStatus, setImportStatus] = useState<string | null>(null);
+  const [status, setStatus] = useState<{ ok: boolean; msg: string } | null>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
 
-  if (!isOpen) return null;
-
-  const presets: { id: PresetType; name: string; desc: string }[] = [
-    {
-      id: 'soc_triage',
-      name: 'SOC Shift Triage',
-      desc: 'Optimized for high-velocity incident response: Feed Health, C2 Nodes, and Live Stream.',
-    },
-    {
-      id: 'ransomware_watch',
-      name: 'Ransomware & C2 Watch',
-      desc: 'Focused on active malware campaigns, infostealers, and payload distribution.',
-    },
-    {
-      id: 'kev_hotlist',
-      name: 'Vulnerability Radar',
-      desc: 'Dedicated to CISA KEV actively weaponized zero-days and remediation deadlines.',
-    },
-  ];
-
-  const handleExport = () => {
-    const json = exportLayoutJson();
-    navigator.clipboard.writeText(json);
-    setCopiedExport(true);
-    setTimeout(() => setCopiedExport(false), 2000);
+  const download = () => {
+    const blob = new Blob([exportLayoutJson()], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'voti-layout.json';
+    a.click();
+    URL.revokeObjectURL(url);
   };
 
-  const handleImport = () => {
-    if (!importText.trim()) return;
-    const ok = importLayoutJson(importText);
-    if (ok) {
-      setImportStatus('Layout imported successfully!');
-      setTimeout(() => setImportStatus(null), 2000);
-      setImportText('');
-    } else {
-      setImportStatus('Invalid layout JSON format.');
+  const doImport = (json: string) => {
+    const ok = importLayoutJson(json);
+    setStatus(ok ? { ok, msg: 'Layout imported.' } : { ok, msg: 'Not a valid VOTI layout file.' });
+    if (ok) setImportText('');
+  };
+
+  const onFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    if (file.size > MAX_IMPORT_BYTES) {
+      setStatus({ ok: false, msg: 'Layout file is too large.' });
+      return;
     }
+    doImport(await file.text());
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-150">
-      <div className="relative w-full max-w-2xl bg-[#0c0a14] border border-[#a855f7]/50 shadow-[0_0_40px_rgba(168,85,247,0.3)] flex flex-col max-h-[90vh]">
-        {/* Modal Header */}
-        <div className="flex items-center justify-between px-4 py-3 border-b border-[rgba(168,85,247,0.2)] bg-[#07050d]">
-          <div className="flex items-center gap-2">
-            <SlidersHorizontal className="w-4 h-4 text-[#c084fc]" />
-            <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-zinc-100">
-              VOTI // Workspace & Grid Customizer
-            </h2>
+    <Modal isOpen={isOpen} onClose={onClose} title="Workspace & Grid Customizer" icon={<SlidersHorizontal className="w-4 h-4 text-telemetry" />}>
+      <div className="space-y-5">
+        <section>
+          <h3 className="font-mono text-[10px] uppercase tracking-wider text-telemetry font-bold mb-2">1. Layout Presets</h3>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            {(Object.keys(PRESETS) as PresetName[]).map((id) => {
+              const p = PRESETS[id];
+              const active = currentPreset === id;
+              return (
+                <button
+                  key={id}
+                  onClick={() => setPreset(id)}
+                  className={cn(
+                    'p-3 text-left border flex flex-col gap-1.5 transition-all',
+                    active ? 'bg-[#18112e] border-violet-neon shadow-[0_0_12px_rgba(168,85,247,0.3)]' : 'bg-void-deep border-zinc-800 hover:border-zinc-600',
+                  )}
+                >
+                  <span className="flex items-center justify-between font-mono text-xs font-bold text-zinc-200">
+                    {p.name} {active && <Check className="w-3.5 h-3.5 text-telemetry" />}
+                  </span>
+                  <span className="text-[10px] text-zinc-500 leading-snug">{p.description}</span>
+                  <span className="text-[9px] font-mono text-zinc-600 uppercase">{p.layout.map((l) => WIDGET_BY_ID[l.i].title).join(' · ')}</span>
+                </button>
+              );
+            })}
           </div>
-          <button
-            onClick={onClose}
-            className="p-1 text-zinc-500 hover:text-zinc-200 transition-colors"
-          >
-            <X className="w-4 h-4" />
-          </button>
-        </div>
+          {currentPreset === 'custom' && <p className="mt-2 font-mono text-[10px] text-zinc-500">Current layout: custom (modified).</p>}
+        </section>
 
-        {/* Modal Content */}
-        <div className="p-4 overflow-y-auto space-y-5">
-          {/* Preset Selection */}
-          <div>
-            <span className="font-mono text-[10px] uppercase tracking-wider text-[#c084fc] block mb-2 font-bold">
-              1. Operational Layout Presets
-            </span>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-              {presets.map((p) => {
-                const isActive = currentPreset === p.id;
-                return (
-                  <button
-                    key={p.id}
-                    onClick={() => setPreset(p.id)}
-                    className={`p-3 text-left border transition-all flex flex-col justify-between gap-1.5 ${
-                      isActive
-                        ? 'bg-[#18112e] border-[#a855f7] shadow-[0_0_12px_rgba(168,85,247,0.3)]'
-                        : 'bg-[#08060f] border-zinc-800 hover:border-zinc-700'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between w-full">
-                      <span className="font-mono text-xs font-bold text-zinc-200">
-                        {p.name}
-                      </span>
-                      {isActive && <Check className="w-3.5 h-3.5 text-[#c084fc]" />}
-                    </div>
-                    <p className="text-[10px] text-zinc-500 font-sans leading-tight">
-                      {p.desc}
-                    </p>
-                  </button>
-                );
-              })}
-            </div>
+        <section className="border-t border-violet-dim pt-4">
+          <h3 className="font-mono text-[10px] uppercase tracking-wider text-telemetry font-bold mb-2">2. Export / Import</h3>
+          <div className="flex flex-wrap gap-2 mb-3">
+            <button onClick={download} className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-violet-neon/50 hover:border-violet-neon text-telemetry font-mono text-xs">
+              <Download className="w-3.5 h-3.5" /> Export Layout
+            </button>
+            <CopyButton text={exportLayoutJson()} label="Copy JSON" className="py-1.5 text-xs normal-case" />
+            <button onClick={() => fileRef.current?.click()} className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-violet-dim hover:border-violet-neon text-zinc-300 font-mono text-xs">
+              <FileUp className="w-3.5 h-3.5" /> Import File
+            </button>
+            <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" onChange={onFile} />
+            <button onClick={resetToDefault} className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-zinc-800 hover:border-zinc-600 text-zinc-400 font-mono text-xs">
+              <RotateCcw className="w-3.5 h-3.5" /> Reset to Default
+            </button>
           </div>
-
-          {/* Toggle Widgets */}
-          <div>
-            <span className="font-mono text-[10px] uppercase tracking-wider text-[#c084fc] block mb-2 font-bold">
-              2. Toggle Active Widgets
-            </span>
-            <div className="space-y-2">
-              {AVAILABLE_WIDGETS.map((w) => {
-                const isVisible = visibleWidgets[w.id] ?? true;
-
-                return (
-                  <div
-                    key={w.id}
-                    className="p-2.5 bg-[#08060f] border border-[rgba(168,85,247,0.15)] flex items-center justify-between gap-3"
-                  >
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <span className="font-mono text-xs font-bold text-zinc-200">
-                          {w.name}
-                        </span>
-                        <span className="px-1.5 py-0.2 bg-zinc-900 border border-zinc-800 text-[9px] font-mono text-zinc-500 uppercase">
-                          {w.category}
-                        </span>
-                      </div>
-                      <p className="text-[11px] text-zinc-500 font-sans mt-0.5">
-                        {w.description}
-                      </p>
-                    </div>
-
-                    <button
-                      onClick={() => toggleWidget(w.id)}
-                      className={`flex items-center gap-1.5 px-3 py-1 font-mono text-[10px] uppercase font-bold tracking-wider border transition-colors ${
-                        isVisible
-                          ? 'bg-[#1a1233] border-[#a855f7] text-[#c084fc]'
-                          : 'bg-[#0a0812] border-zinc-800 text-zinc-600 hover:text-zinc-400'
-                      }`}
-                    >
-                      {isVisible ? (
-                        <>
-                          <Eye className="w-3 h-3" />
-                          <span>ACTIVE</span>
-                        </>
-                      ) : (
-                        <>
-                          <EyeOff className="w-3 h-3" />
-                          <span>HIDDEN</span>
-                        </>
-                      )}
-                    </button>
-                  </div>
-                );
-              })}
-            </div>
+          <div className="flex gap-2">
+            <textarea
+              value={importText}
+              onChange={(e) => setImportText(e.target.value)}
+              placeholder="...or paste layout JSON here"
+              rows={3}
+              className="flex-1 px-3 py-1.5 bg-void border border-zinc-800 focus:border-violet-neon outline-none font-mono text-[11px] text-zinc-200 placeholder-zinc-600 resize-none"
+            />
+            <button
+              onClick={() => doImport(importText)}
+              disabled={!importText.trim()}
+              className="self-start inline-flex items-center gap-1.5 px-3 py-1.5 bg-violet-neon hover:bg-violet-deep disabled:opacity-40 text-white font-mono text-xs font-bold"
+            >
+              <Upload className="w-3.5 h-3.5" /> Import
+            </button>
           </div>
-
-          {/* Import / Export JSON */}
-          <div className="border-t border-[rgba(168,85,247,0.15)] pt-4">
-            <span className="font-mono text-[10px] uppercase tracking-wider text-[#c084fc] block mb-2 font-bold">
-              3. Portability & State Sync
-            </span>
-
-            <div className="flex flex-wrap items-center gap-2 mb-3">
-              <button
-                onClick={handleExport}
-                className="flex items-center gap-1.5 px-3 py-1.5 bg-[#141026] hover:bg-[#1f173d] border border-[#a855f7]/40 text-[#c084fc] font-mono text-xs transition-colors"
-              >
-                {copiedExport ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Download className="w-3.5 h-3.5" />}
-                <span>{copiedExport ? 'Copied to Clipboard!' : 'Export Layout JSON'}</span>
-              </button>
-
-              <button
-                onClick={resetLayout}
-                className="flex items-center gap-1.5 px-3 py-1.5 bg-[#090710] hover:bg-zinc-900 border border-zinc-800 text-zinc-400 font-mono text-xs transition-colors"
-              >
-                <RotateCcw className="w-3.5 h-3.5" />
-                <span>Reset to Default</span>
-              </button>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <input
-                type="text"
-                placeholder="Paste layout JSON here to import..."
-                value={importText}
-                onChange={(e) => setImportText(e.target.value)}
-                className="flex-1 px-3 py-1.5 bg-[#06050b] border border-zinc-800 focus:border-[#a855f7] outline-none font-mono text-xs text-zinc-200 placeholder-zinc-600"
-              />
-              <button
-                onClick={handleImport}
-                className="flex items-center gap-1.5 px-3 py-1.5 bg-[#a855f7] hover:bg-[#9333ea] text-white font-mono text-xs font-bold transition-colors"
-              >
-                <Upload className="w-3.5 h-3.5" />
-                <span>Import</span>
-              </button>
-            </div>
-            {importStatus && (
-              <span className="font-mono text-[11px] text-[#c084fc] block mt-1.5">
-                {importStatus}
-              </span>
-            )}
-          </div>
-        </div>
+          {status && <p className={cn('mt-2 font-mono text-[11px]', status.ok ? 'text-emerald-400' : 'text-red-400')}>{status.msg}</p>}
+        </section>
       </div>
-    </div>
+    </Modal>
   );
 }

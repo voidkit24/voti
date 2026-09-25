@@ -1,118 +1,132 @@
-import { EngineStats, IndicatorsResponse, CVEResponse, TriageVerdict } from '@/types/contracts';
-import { MOCK_STATS, MOCK_INDICATORS, MOCK_CVES, MOCK_LOOKUP_VERDICT } from './mockData';
+import {
+  ApiErrorBody,
+  CVEResponse,
+  EngineStats,
+  IndicatorsResponse,
+  MalwareFamiliesResponse,
+  TriageVerdict,
+} from '@/types/contracts';
+import {
+  MOCK_CVES,
+  MOCK_MALWARE,
+  MOCK_STATS,
+  mockIndicatorPage,
+} from './mockData';
+import { demoLookup } from './demoTriage';
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080';
+export const API_BASE = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080').replace(/\/$/, '');
 
-export async function fetchEngineStats(): Promise<{ data: EngineStats; isLive: boolean }> {
-  try {
-    const res = await fetch(`${API_BASE}/api/v1/stats`, {
-      cache: 'no-store',
-      headers: { Accept: 'application/json' },
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    return { data, isLive: true };
-  } catch {
-    // Return embedded mock fallback if backend is offline or during static build
-    return { data: MOCK_STATS, isLive: false };
+/** An error response from a reachable backend (bad input, etc.). */
+export class ApiError extends Error {
+  constructor(
+    readonly status: number,
+    readonly code: string,
+    message: string,
+  ) {
+    super(message);
+    this.name = 'ApiError';
   }
 }
 
-export async function fetchIndicators(
-  page = 1,
-  limit = 50,
-  type?: string,
-  search?: string
-): Promise<{ data: IndicatorsResponse; isLive: boolean }> {
-  try {
-    const params = new URLSearchParams({
-      page: String(page),
-      limit: String(limit),
-    });
-    if (type && type !== 'all') params.set('type', type);
-    if (search) params.set('search', search);
+/** Result of a query; isLive is false when served from the embedded demo dataset. */
+export interface Result<T> {
+  data: T;
+  isLive: boolean;
+}
 
-    const res = await fetch(`${API_BASE}/api/v1/indicators?${params.toString()}`, {
-      cache: 'no-store',
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    return { data, isLive: true };
-  } catch {
-    let filtered = [...MOCK_INDICATORS];
-    if (type && type !== 'all') {
-      filtered = filtered.filter((i) => i.type === type);
+async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  const res = await fetch(`${API_BASE}${path}`, {
+    cache: 'no-store',
+    ...init,
+    headers: { Accept: 'application/json', ...init?.headers },
+  });
+  if (!res.ok) {
+    let body: Partial<ApiErrorBody> = {};
+    try {
+      body = await res.json();
+    } catch {
+      // non-JSON error body
     }
-    if (search) {
-      const q = search.toLowerCase();
-      filtered = filtered.filter(
-        (i) =>
-          i.value.toLowerCase().includes(q) ||
-          i.malware_family.toLowerCase().includes(q) ||
-          i.threat_type.toLowerCase().includes(q)
+    throw new ApiError(res.status, body.code ?? 'HTTP_ERROR', body.message ?? `HTTP ${res.status}`);
+  }
+  return res.json() as Promise<T>;
+}
+
+/**
+ * Runs a live query, falling back to demo data only when the engine is
+ * unreachable. Errors from a reachable engine (e.g. 400 for an invalid IOC)
+ * are rethrown so the UI never presents demo data as a real answer.
+ */
+async function withFallback<T>(live: () => Promise<T>, demo: () => T): Promise<Result<T>> {
+  try {
+    return { data: await live(), isLive: true };
+  } catch (err) {
+    if (err instanceof ApiError) throw err;
+    if (err instanceof DOMException && err.name === 'AbortError') throw err;
+    return { data: demo(), isLive: false };
+  }
+}
+
+export interface IndicatorQuery {
+  page?: number;
+  limit?: number;
+  type?: string;
+  search?: string;
+  severity?: string;
+  source?: string;
+  threat_type?: string;
+}
+
+function query(params: Record<string, string | number | undefined>): string {
+  const q = new URLSearchParams();
+  for (const [k, v] of Object.entries(params)) {
+    if (v !== undefined && v !== '' && v !== 'all') q.set(k, String(v));
+  }
+  const s = q.toString();
+  return s ? `?${s}` : '';
+}
+
+export function fetchEngineStats(signal?: AbortSignal): Promise<Result<EngineStats>> {
+  return withFallback(
+    () => request<EngineStats>('/api/v1/stats', { signal }),
+    () => MOCK_STATS,
+  );
+}
+
+export function fetchIndicators(q: IndicatorQuery = {}, signal?: AbortSignal): Promise<Result<IndicatorsResponse>> {
+  return withFallback(
+    () => request<IndicatorsResponse>(`/api/v1/indicators${query({ ...q })}`, { signal }),
+    () => mockIndicatorPage(q),
+  );
+}
+
+export function fetchCves(search?: string, signal?: AbortSignal): Promise<Result<CVEResponse>> {
+  return withFallback(
+    () => request<CVEResponse>(`/api/v1/cve/kev${query({ search })}`, { signal }),
+    () => {
+      const s = search?.toLowerCase() ?? '';
+      const cves = MOCK_CVES.filter(
+        (c) => !s || [c.cve_id, c.vendor, c.product, c.vulnerability_name].some((v) => v.toLowerCase().includes(s)),
       );
-    }
-    return {
-      data: {
-        total: filtered.length,
-        page,
-        limit,
-        indicators: filtered,
-      },
-      isLive: false,
-    };
-  }
+      return { total: cves.length, cves };
+    },
+  );
 }
 
-export async function fetchCves(
-  search?: string
-): Promise<{ data: CVEResponse; isLive: boolean }> {
-  try {
-    const params = new URLSearchParams();
-    if (search) params.set('search', search);
-
-    const res = await fetch(`${API_BASE}/api/v1/cve/kev?${params.toString()}`, {
-      cache: 'no-store',
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    return { data, isLive: true };
-  } catch {
-    let filtered = [...MOCK_CVES];
-    if (search) {
-      const q = search.toLowerCase();
-      filtered = filtered.filter(
-        (c) =>
-          c.cve_id.toLowerCase().includes(q) ||
-          c.vendor.toLowerCase().includes(q) ||
-          c.product.toLowerCase().includes(q)
-      );
-    }
-    return {
-      data: {
-        total: filtered.length,
-        cves: filtered,
-      },
-      isLive: false,
-    };
-  }
+export function fetchTopMalware(limit = 8, signal?: AbortSignal): Promise<Result<MalwareFamiliesResponse>> {
+  return withFallback(
+    () => request<MalwareFamiliesResponse>(`/api/v1/malware/top${query({ limit })}`, { signal }),
+    () => ({ ...MOCK_MALWARE, families: MOCK_MALWARE.families.slice(0, limit) }),
+  );
 }
 
-export async function lookupIoc(ioc: string): Promise<{ data: TriageVerdict; isLive: boolean }> {
-  try {
-    const res = await fetch(`${API_BASE}/api/v1/lookup?ioc=${encodeURIComponent(ioc)}`, {
-      cache: 'no-store',
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    return { data, isLive: true };
-  } catch {
-    // Return sample lookup result defanged for demonstration
-    const fallback: TriageVerdict = {
-      ...MOCK_LOOKUP_VERDICT,
-      query: ioc,
-      defanged: ioc.replace(/\./g, '[.]').replace(/^https?:\/\//, 'hxxp://'),
-    };
-    return { data: fallback, isLive: false };
-  }
+export function lookupIoc(ioc: string, signal?: AbortSignal): Promise<Result<TriageVerdict>> {
+  return withFallback(
+    () => request<TriageVerdict>(`/api/v1/lookup${query({ ioc })}`, { signal }),
+    () => {
+      const v = demoLookup(ioc);
+      if (!v) throw new ApiError(400, 'BAD_REQUEST', 'Invalid IOC format supplied.');
+      return v;
+    },
+  );
 }

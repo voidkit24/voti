@@ -1,283 +1,41 @@
-import { EngineStats, Indicator, CVEItem, TriageVerdict } from '@/types/contracts';
+// Embedded demo dataset used when the Go engine is unreachable.
+// Generated from the engine's own offline fixtures so demo mode mirrors the
+// real API; all IOCs are RFC 5737 / RFC 2606 documentation values.
+import type {
+  CVEItem,
+  EngineStats,
+  Indicator,
+  IndicatorsResponse,
+  MalwareFamiliesResponse,
+} from '@/types/contracts';
+import type { IndicatorQuery } from './api';
+import dataset from './mock/dataset.json';
 
-export const MOCK_STATS: EngineStats = {
-  status: 'operational',
-  uptime_seconds: 4820,
-  memory_allocated_mb: 16.4,
-  goroutines_active: 24,
-  total_indicators_indexed: 41290,
-  total_cves_indexed: 1248,
-  feeds: [
-    {
-      name: 'cisa_kev',
-      status: 'healthy',
-      last_sync: new Date(Date.now() - 15 * 60 * 1000).toISOString(),
-      count: 1248,
-      sync_duration_ms: 114,
-    },
-    {
-      name: 'feodo_tracker',
-      status: 'healthy',
-      last_sync: new Date(Date.now() - 8 * 60 * 1000).toISOString(),
-      count: 5120,
-      sync_duration_ms: 72,
-    },
-    {
-      name: 'threatfox',
-      status: 'healthy',
-      last_sync: new Date(Date.now() - 4 * 60 * 1000).toISOString(),
-      count: 16840,
-      sync_duration_ms: 240,
-    },
-    {
-      name: 'urlhaus',
-      status: 'healthy',
-      last_sync: new Date(Date.now() - 3 * 60 * 1000).toISOString(),
-      count: 18082,
-      sync_duration_ms: 295,
-    },
-  ],
-};
+export const MOCK_STATS = dataset.stats as EngineStats;
+export const MOCK_INDICATORS = dataset.indicators as Indicator[];
+export const MOCK_CVES = dataset.cves as CVEItem[];
+export const MOCK_MALWARE = dataset.malware as MalwareFamiliesResponse;
 
-export const MOCK_INDICATORS: Indicator[] = [
-  {
-    id: 'ioc-feodo-185-220-101-5',
-    value: '185.220.101.5',
-    type: 'ipv4',
-    threat_type: 'botnet_c2',
-    malware_family: 'Qakbot',
-    confidence: 100,
-    severity: 'critical',
-    source: 'feodo_tracker',
-    first_seen: new Date(Date.now() - 36 * 3600 * 1000).toISOString(),
-    last_seen: new Date(Date.now() - 12 * 60 * 1000).toISOString(),
-    tags: ['c2', 'banking_trojan', 'active', 'tier1'],
-    context: { port: 443, asn: 'AS208323', country: 'DE' },
-  },
-  {
-    id: 'ioc-tf-sha256-e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855',
-    value: 'a1b2c3d4e5f60718293a4b5c6d7e8f90123456789abcdef0123456789abcdef0',
-    type: 'sha256',
-    threat_type: 'payload_delivery',
-    malware_family: 'RedLine Stealer',
-    confidence: 95,
-    severity: 'critical',
-    source: 'threatfox',
-    first_seen: new Date(Date.now() - 24 * 3600 * 1000).toISOString(),
-    last_seen: new Date(Date.now() - 45 * 60 * 1000).toISOString(),
-    tags: ['infostealer', 'credential_theft', 'trojan'],
-  },
-  {
-    id: 'ioc-url-http-cdn-update-auth-system-top',
-    value: 'http://cdn-update.auth-system.top/payload.exe',
-    type: 'url',
-    threat_type: 'payload_url',
-    malware_family: 'AsyncRAT',
-    confidence: 90,
-    severity: 'high',
-    source: 'urlhaus',
-    first_seen: new Date(Date.now() - 4 * 3600 * 1000).toISOString(),
-    last_seen: new Date(Date.now() - 20 * 60 * 1000).toISOString(),
-    tags: ['dropper', 'rat', 'executable'],
-  },
-  {
-    id: 'ioc-feodo-45-142-214-72',
-    value: '45.142.214.72',
-    type: 'ipv4',
-    threat_type: 'botnet_c2',
-    malware_family: 'Dridex',
-    confidence: 95,
-    severity: 'critical',
-    source: 'feodo_tracker',
-    first_seen: new Date(Date.now() - 48 * 3600 * 1000).toISOString(),
-    last_seen: new Date(Date.now() - 55 * 60 * 1000).toISOString(),
-    tags: ['c2', 'dridex', 'active'],
-    context: { port: 8443, asn: 'AS44050', country: 'NL' },
-  },
-  {
-    id: 'ioc-tf-dom-api-telemetry-synapse-org',
-    value: 'api-telemetry.synapse-gate.org',
-    type: 'domain',
-    threat_type: 'c2_domain',
-    malware_family: 'Cobalt Strike',
-    confidence: 85,
-    severity: 'high',
-    source: 'threatfox',
-    first_seen: new Date(Date.now() - 18 * 3600 * 1000).toISOString(),
-    last_seen: new Date(Date.now() - 90 * 60 * 1000).toISOString(),
-    tags: ['malleable_c2', 'post_exploitation', 'beacon'],
-  },
-  {
-    id: 'ioc-feodo-194-26-29-111',
-    value: '194.26.29.111',
-    type: 'ipv4',
-    threat_type: 'botnet_c2',
-    malware_family: 'IcedID',
-    confidence: 90,
-    severity: 'high',
-    source: 'feodo_tracker',
-    first_seen: new Date(Date.now() - 12 * 3600 * 1000).toISOString(),
-    last_seen: new Date(Date.now() - 3 * 3600 * 1000).toISOString(),
-    tags: ['icedid', 'botnet', 'trojan'],
-    context: { port: 443, asn: 'AS49505', country: 'RU' },
-  },
-  {
-    id: 'ioc-url-https-storage-azure-update-patch-net',
-    value: 'https://patch-cdn-dist.net/installer_v4.dll',
-    type: 'url',
-    threat_type: 'payload_url',
-    malware_family: 'LummaC2',
-    confidence: 95,
-    severity: 'critical',
-    source: 'urlhaus',
-    first_seen: new Date(Date.now() - 6 * 3600 * 1000).toISOString(),
-    last_seen: new Date(Date.now() - 30 * 60 * 1000).toISOString(),
-    tags: ['lumma', 'infostealer', 'dll_injection'],
-  },
-  {
-    id: 'ioc-tf-sha256-7f83b1657ff1fc53b92dc18148a1d65dfc2d4b1fa3d677284addd200126d9069',
-    value: '7f83b1657ff1fc53b92dc18148a1d65dfc2d4b1fa3d677284addd200126d9069',
-    type: 'sha256',
-    threat_type: 'ransomware_binary',
-    malware_family: 'BlackBasta',
-    confidence: 100,
-    severity: 'critical',
-    source: 'threatfox',
-    first_seen: new Date(Date.now() - 72 * 3600 * 1000).toISOString(),
-    last_seen: new Date(Date.now() - 6 * 3600 * 1000).toISOString(),
-    tags: ['ransomware', 'blackbasta', 'double_extortion'],
-  },
-  {
-    id: 'ioc-feodo-91-215-85-17',
-    value: '91.215.85.17',
-    type: 'ipv4',
-    threat_type: 'botnet_c2',
-    malware_family: 'Emotet',
-    confidence: 70,
-    severity: 'medium',
-    source: 'feodo_tracker',
-    first_seen: new Date(Date.now() - 90 * 3600 * 1000).toISOString(),
-    last_seen: new Date(Date.now() - 8 * 3600 * 1000).toISOString(),
-    tags: ['emotet', 'spambot', 'dormant'],
-    context: { port: 8080, asn: 'AS39855', country: 'PL' },
-  },
-  {
-    id: 'ioc-url-http-check-login-microsoft-auth-verify-cc',
-    value: 'http://check-login-microsoft-auth-verify.cc/session/token',
-    type: 'url',
-    threat_type: 'phishing_aitm',
-    malware_family: 'EvilProxy',
-    confidence: 85,
-    severity: 'high',
-    source: 'urlhaus',
-    first_seen: new Date(Date.now() - 2 * 3600 * 1000).toISOString(),
-    last_seen: new Date(Date.now() - 15 * 60 * 1000).toISOString(),
-    tags: ['aitm', 'credential_harvesting', 'mfa_bypass'],
-  },
-];
-
-export const MOCK_CVES: CVEItem[] = [
-  {
-    cve_id: 'CVE-2024-3400',
-    vendor: 'Palo Alto Networks',
-    product: 'PAN-OS',
-    vulnerability_name: 'Palo Alto Networks PAN-OS Command Injection Vulnerability',
-    date_added: '2024-04-12',
-    short_description: 'Palo Alto Networks PAN-OS contains a command injection vulnerability in the GlobalProtect feature that enables an unauthenticated attacker to execute arbitrary code with root privileges.',
-    required_action: 'Apply mitigations per vendor instructions or upgrade to fixed versions immediately.',
-    due_date: '2024-04-19',
-    known_ransomware_campaign_use: 'Known',
-  },
-  {
-    cve_id: 'CVE-2024-21887',
-    vendor: 'Ivanti',
-    product: 'Connect Secure and Policy Secure',
-    vulnerability_name: 'Ivanti Connect Secure and Policy Secure Command Injection',
-    date_added: '2024-01-11',
-    short_description: 'A command injection vulnerability in web components of Ivanti Connect Secure allows an authenticated administrator to send specially crafted requests and execute arbitrary commands.',
-    required_action: 'Apply mitigation release or vendor patches immediately.',
-    due_date: '2024-01-22',
-    known_ransomware_campaign_use: 'Known',
-  },
-  {
-    cve_id: 'CVE-2024-27198',
-    vendor: 'JetBrains',
-    product: 'TeamCity',
-    vulnerability_name: 'JetBrains TeamCity Authentication Bypass Vulnerability',
-    date_added: '2024-03-04',
-    short_description: 'JetBrains TeamCity contains an authentication bypass vulnerability allowing an unauthenticated remote attacker to gain administrative control over the server.',
-    required_action: 'Upgrade to version 2023.11.4 or apply official vendor plugin.',
-    due_date: '2024-03-11',
-    known_ransomware_campaign_use: 'Known',
-  },
-  {
-    cve_id: 'CVE-2024-1709',
-    vendor: 'ConnectWise',
-    product: 'ScreenConnect',
-    vulnerability_name: 'ConnectWise ScreenConnect Authentication Bypass Vulnerability',
-    date_added: '2024-02-22',
-    short_description: 'ConnectWise ScreenConnect contains an authentication bypass using an alternate path or channel, allowing an attacker with network access to create an administrative user.',
-    required_action: 'Apply vendor updates immediately.',
-    due_date: '2024-02-29',
-    known_ransomware_campaign_use: 'Known',
-  },
-  {
-    cve_id: 'CVE-2024-21413',
-    vendor: 'Microsoft',
-    product: 'Outlook',
-    vulnerability_name: 'Microsoft Outlook Remote Code Execution Vulnerability (MonikerLink)',
-    date_added: '2024-02-14',
-    short_description: 'Microsoft Outlook contains a remote code execution vulnerability where clicking a malicious link bypasses Protected View and leaks NTLM credentials or triggers code execution.',
-    required_action: 'Apply February 2024 security updates.',
-    due_date: '2024-03-05',
-    known_ransomware_campaign_use: 'Unknown',
-  },
-];
-
-export const MOCK_LOOKUP_VERDICT: TriageVerdict = {
-  query: '185.220.101.5',
-  detected_type: 'ipv4',
-  verdict: 'MALICIOUS',
-  composite_score: 96,
-  defanged: '185[.]220[.]101[.]5',
-  first_detected: new Date(Date.now() - 36 * 3600 * 1000).toISOString(),
-  last_detected: new Date(Date.now() - 12 * 60 * 1000).toISOString(),
-  threat_categories: ['Botnet C2 Node', 'Banking Trojan Infrastructure'],
-  associated_malware: ['Qakbot', 'BlackBasta Affiliate'],
-  matched_feeds: [
-    {
-      feed: 'feodo_tracker',
-      confidence: 100,
-      details: 'Active verified Qakbot C2 controller communicating on port 443',
-    },
-    {
-      feed: 'threatfox',
-      confidence: 90,
-      details: 'Payload distribution node and beacon callback host',
-    },
-  ],
-  enrichment: {
-    geo: {
-      country: 'Germany',
-      country_code: 'DE',
-      asn: 'AS208323',
-      org: 'Hosting Solution GmbH',
-    },
-    abuseipdb: {
-      abuse_confidence_score: 98,
-      total_reports: 114,
-      last_reported_at: new Date(Date.now() - 2 * 3600 * 1000).toISOString(),
-    },
-  },
-  defensive_artifacts: {
-    suricata_rule: 'alert ip any any -> 185.220.101.5 any (msg:"VOTI - Active Qakbot C2 Connection Detected"; classtype:trojan-activity; sid:9000101; rev:1;)',
-    iptables_command: 'iptables -A INPUT -s 185.220.101.5 -j DROP && iptables -A OUTPUT -d 185.220.101.5 -j DROP',
-    incident_summary_md: `### VOTI Incident Triage Dossier
-- **Target Indicator:** \`185[.]220[.]101[.]5\` (IPv4)
-- **Triage Verdict:** **MALICIOUS** (Composite Risk: 96/100)
-- **Primary Malware Family:** Qakbot
-- **Active Feeds:** Feodo Tracker, ThreatFox, AbuseIPDB (114 reports)
-- **Infrastructure:** AS208323 (Germany), Port 443 C2
-- **Recommended Action:** Block immediately on perimeter firewalls and inspect EDR telemetry for egress connections.`,
-  },
-};
+/** Applies the backend's filter and pagination semantics to the demo set. */
+export function mockIndicatorPage(q: IndicatorQuery): IndicatorsResponse {
+  const page = Math.max(q.page ?? 1, 1);
+  const limit = Math.min(Math.max(q.limit ?? 50, 1), 200);
+  const s = q.search?.trim().toLowerCase() ?? '';
+  const matches = MOCK_INDICATORS.filter(
+    (i) =>
+      (!q.type || q.type === 'all' || i.type === q.type) &&
+      (!q.severity || i.severity === q.severity) &&
+      (!q.source || i.source === q.source) &&
+      (!q.threat_type || i.threat_type === q.threat_type) &&
+      (!s ||
+        i.value.toLowerCase().includes(s) ||
+        i.malware_family.toLowerCase().includes(s) ||
+        i.tags.some((t) => t.toLowerCase() === s)),
+  );
+  return {
+    total: matches.length,
+    page,
+    limit,
+    indicators: matches.slice((page - 1) * limit, page * limit),
+  };
+}

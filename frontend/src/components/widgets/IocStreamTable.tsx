@@ -1,211 +1,194 @@
-import React, { useState, useMemo } from 'react';
-import { Indicator } from '@/types/contracts';
-import { CyberCard } from '@/components/common/CyberCard';
+'use client';
+
+import React, { useEffect, useState } from 'react';
+import { ChevronLeft, ChevronRight, ExternalLink, Search } from 'lucide-react';
+import { fetchIndicators } from '@/lib/api';
+import { useDebounced, usePolledQuery } from '@/lib/hooks';
+import { defangIndicator, feedName, formatTimeAgo, threatLabel, typeLabel, fmtNum } from '@/lib/utils';
+import { CopyButton } from '@/components/common/CopyButton';
 import { SeverityTag } from '@/components/common/SeverityTag';
-import { defangIndicator, formatTimeAgo } from '@/lib/utils';
-import { Search, Copy, Check, ExternalLink } from 'lucide-react';
+import { DemoBadge, WidgetStatus } from '@/components/common/WidgetStatus';
+import { useLayoutStore } from '@/store/useLayoutStore';
+import type { WidgetProps } from './types';
 
-interface IocStreamTableProps {
-  indicators: Indicator[];
-  onInvestigate: (ioc: string) => void;
-  isLoading?: boolean;
-}
+const TYPES = [
+  { label: 'All', value: 'all' },
+  { label: 'IPv4', value: 'ipv4' },
+  { label: 'SHA256', value: 'sha256' },
+  { label: 'URL', value: 'url' },
+  { label: 'Domain', value: 'domain' },
+  { label: 'MD5', value: 'md5' },
+  { label: 'CVE', value: 'cve' },
+];
+const PAGE_SIZES = [25, 50, 100, 200];
 
-export function IocStreamTable({
-  indicators,
-  onInvestigate,
-  isLoading = false,
-}: IocStreamTableProps) {
+/** Server-paginated, filterable live indicator table. */
+export function IocStreamTable({ refreshToken, onInvestigate }: WidgetProps) {
   const [search, setSearch] = useState('');
-  const [selectedType, setSelectedType] = useState<string>('all');
-  const [defangEnabled, setDefangEnabled] = useState(true);
-  const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [type, setType] = useState('all');
+  const [page, setPage] = useState(1);
+  const [limit, setLimit] = useState(25);
+  const [defang, setDefang] = useState(true);
+  const q = useDebounced(search.trim(), 300);
 
-  const filtered = useMemo(() => {
-    return indicators.filter((ioc) => {
-      const matchesType =
-        selectedType === 'all' || ioc.type.toLowerCase() === selectedType.toLowerCase();
-      const matchesSearch =
-        !search ||
-        ioc.value.toLowerCase().includes(search.toLowerCase()) ||
-        ioc.malware_family.toLowerCase().includes(search.toLowerCase()) ||
-        ioc.threat_type.toLowerCase().includes(search.toLowerCase()) ||
-        ioc.tags.some((t) => t.toLowerCase().includes(search.toLowerCase()));
-      return matchesType && matchesSearch;
-    });
-  }, [indicators, selectedType, search]);
+  // Other widgets (e.g. the malware breakdown) can push a search here.
+  const pushed = useLayoutStore((s) => s.firehoseQuery);
+  useEffect(() => {
+    if (!pushed) return;
+    setSearch(pushed.q);
+    setType('all');
+    setPage(1);
+  }, [pushed]);
 
-  const copyToClipboard = (val: string, id: string) => {
-    const textToCopy = defangEnabled ? defangIndicator(val) : val;
-    navigator.clipboard.writeText(textToCopy);
-    setCopiedId(id);
-    setTimeout(() => setCopiedId(null), 1500);
+  const key = JSON.stringify({ q, type, page, limit });
+  const { data, isLive, error, loading } = usePolledQuery(
+    (signal) => fetchIndicators({ page, limit, type, search: q }, signal),
+    key,
+    30_000,
+    refreshToken,
+  );
+  const total = data?.total ?? 0;
+  const pages = Math.max(1, Math.ceil(total / limit));
+  const rows = data?.indicators ?? [];
+
+  const setFilter = (fn: () => void) => {
+    fn();
+    setPage(1);
   };
 
-  const types: { label: string; value: string }[] = [
-    { label: 'ALL', value: 'all' },
-    { label: 'IPv4', value: 'ipv4' },
-    { label: 'SHA256', value: 'sha256' },
-    { label: 'URL', value: 'url' },
-    { label: 'DOMAIN', value: 'domain' },
-  ];
-
   return (
-    <CyberCard
-      title="Live IOC Firehose"
-      subtitle={`Streaming threat telemetry • ${filtered.length} visible`}
-      badge="STREAM"
-      headerAction={
-        <div className="flex items-center gap-2">
-          <label className="flex items-center gap-1.5 cursor-pointer text-[11px] font-mono text-zinc-400 select-none">
-            <input
-              type="checkbox"
-              checked={defangEnabled}
-              onChange={(e) => setDefangEnabled(e.target.checked)}
-              className="accent-[#a855f7] rounded-none cursor-pointer"
-            />
-            <span>Defang IOCs</span>
-          </label>
-        </div>
-      }
-    >
-      {/* Controls row */}
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
-        {/* Search */}
-        <div className="relative flex-1 min-w-[200px]">
+    <div className="flex flex-col gap-2 h-full min-h-0">
+      <div className="flex flex-wrap items-center gap-2">
+        <div className="relative flex-1 min-w-[180px]">
           <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500" />
           <input
-            type="text"
-            placeholder="Filter by hash, IP, malware, tag..."
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-9 pr-3 py-1.5 bg-[#08060f] border border-[rgba(168,85,247,0.2)] focus:border-[#a855f7] outline-none text-xs font-mono text-zinc-200 placeholder-zinc-600 transition-colors"
+            onChange={(e) => setFilter(() => setSearch(e.target.value))}
+            placeholder="Search value, malware family or tag..."
+            aria-label="Search indicators"
+            className="w-full pl-9 pr-3 py-1.5 bg-void-deep border border-violet-dim focus:border-violet-neon outline-none text-xs font-mono text-zinc-200 placeholder-zinc-600"
           />
         </div>
-
-        {/* Type Filter Buttons */}
-        <div className="flex items-center gap-1">
-          {types.map((t) => (
-            <button
-              key={t.value}
-              onClick={() => setSelectedType(t.value)}
-              className={`px-2.5 py-1 font-mono text-[10px] tracking-wider uppercase border transition-colors ${
-                selectedType === t.value
-                  ? 'bg-[#a855f7]/20 border-[#a855f7] text-[#e9d5ff] shadow-[0_0_8px_rgba(168,85,247,0.3)]'
-                  : 'bg-[#08060f] border-zinc-800 text-zinc-500 hover:text-zinc-300 hover:border-zinc-700'
-              }`}
-            >
+        <select
+          value={type}
+          onChange={(e) => setFilter(() => setType(e.target.value))}
+          aria-label="Indicator type"
+          className="py-1.5 px-2 bg-void-deep border border-violet-dim text-xs font-mono text-zinc-200 outline-none focus:border-violet-neon"
+        >
+          {TYPES.map((t) => (
+            <option key={t.value} value={t.value}>
               {t.label}
-            </button>
+            </option>
           ))}
-        </div>
+        </select>
+        <label className="flex items-center gap-1.5 text-[11px] font-mono text-zinc-400 select-none cursor-pointer">
+          <input type="checkbox" checked={defang} onChange={(e) => setDefang(e.target.checked)} className="accent-violet-neon" />
+          Defang
+        </label>
+        <DemoBadge show={!!data && !isLive} />
       </div>
 
-      {/* Table container */}
-      <div className="overflow-x-auto border border-[rgba(168,85,247,0.15)] bg-[#07050d]">
-        <table className="w-full text-left border-collapse">
-          <thead>
-            <tr className="border-b border-[rgba(168,85,247,0.2)] bg-[#0b0916] text-[10px] font-mono uppercase tracking-wider text-zinc-400">
-              <th className="py-2.5 px-3">Indicator</th>
-              <th className="py-2.5 px-3">Type</th>
-              <th className="py-2.5 px-3">Threat / Malware</th>
-              <th className="py-2.5 px-3">Severity</th>
-              <th className="py-2.5 px-3">Feed Source</th>
-              <th className="py-2.5 px-3">Last Seen</th>
-              <th className="py-2.5 px-3 text-right">Triage</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-[rgba(168,85,247,0.08)] font-mono text-xs">
-            {isLoading ? (
-              <tr>
-                <td colSpan={7} className="py-8 text-center text-zinc-500">
-                  <div className="flex items-center justify-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-[#a855f7] animate-ping" />
-                    <span>Syncing feed stream...</span>
-                  </div>
-                </td>
+      <div className="flex-1 min-h-0 overflow-auto border border-violet-dim/60 bg-void-deep">
+        {error ? (
+          <WidgetStatus kind="error">{error}</WidgetStatus>
+        ) : !data && loading ? (
+          <WidgetStatus kind="loading">Syncing feed stream...</WidgetStatus>
+        ) : rows.length === 0 ? (
+          <WidgetStatus kind="empty">No indicators match the current filters.</WidgetStatus>
+        ) : (
+          <table className="w-full text-left border-collapse">
+            <thead className="sticky top-0 z-10 bg-[#0b0916]">
+              <tr className="border-b border-violet-dim text-[10px] font-mono uppercase tracking-wider text-zinc-400">
+                <th className="py-2 px-3">Indicator</th>
+                <th className="py-2 px-3">Type</th>
+                <th className="py-2 px-3">Threat / Malware</th>
+                <th className="py-2 px-3">Severity</th>
+                <th className="py-2 px-3">Source</th>
+                <th className="py-2 px-3">Last Seen</th>
+                <th className="py-2 px-3 text-right">Triage</th>
               </tr>
-            ) : filtered.length === 0 ? (
-              <tr>
-                <td colSpan={7} className="py-8 text-center text-zinc-500">
-                  No threat indicators matching query.
-                </td>
-              </tr>
-            ) : (
-              filtered.map((ioc) => {
-                const displayValue = defangEnabled
-                  ? defangIndicator(ioc.value)
-                  : ioc.value;
-                const isCopied = copiedId === ioc.id;
-
+            </thead>
+            <tbody className="divide-y divide-violet-neon/10 font-mono text-xs">
+              {rows.map((ioc) => {
+                const shown = defang ? defangIndicator(ioc.value, ioc.type) : ioc.value;
                 return (
-                  <tr
-                    key={ioc.id}
-                    className="hover:bg-[#120f22]/70 transition-colors group"
-                  >
-                    <td className="py-2 px-3 font-mono text-xs max-w-[320px]">
-                      <div className="flex items-center gap-2">
-                        <button
-                          onClick={() => copyToClipboard(ioc.value, ioc.id)}
-                          className="text-zinc-500 hover:text-[#c084fc] transition-colors p-1"
-                          title="Copy Indicator"
-                        >
-                          {isCopied ? (
-                            <Check className="w-3.5 h-3.5 text-emerald-400" />
-                          ) : (
-                            <Copy className="w-3.5 h-3.5 opacity-60 group-hover:opacity-100" />
-                          )}
-                        </button>
-                        <span
-                          className="truncate text-zinc-200 select-all font-mono"
-                          title={ioc.value}
-                        >
-                          {displayValue}
+                  <tr key={ioc.id} className="hover:bg-void-hover transition-colors">
+                    <td className="py-1.5 px-3 max-w-[340px]">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <CopyButton text={shown} title="Copy indicator" className="px-1.5 py-0.5 border-transparent bg-transparent" />
+                        <span className="truncate text-zinc-200" title={shown}>
+                          {shown}
                         </span>
                       </div>
                     </td>
-                    <td className="py-2 px-3 text-[11px] uppercase tracking-wider text-zinc-400">
-                      <span className="px-1.5 py-0.5 bg-zinc-900 border border-zinc-800 text-[10px]">
-                        {ioc.type}
-                      </span>
+                    <td className="py-1.5 px-3">
+                      <span className="px-1.5 py-0.5 bg-zinc-900 border border-zinc-800 text-[10px] text-zinc-400">{typeLabel(ioc.type)}</span>
                     </td>
-                    <td className="py-2 px-3">
+                    <td className="py-1.5 px-3">
                       <div className="flex flex-col">
-                        <span className="font-semibold text-zinc-100">
-                          {ioc.malware_family || 'Generic Suspicious'}
-                        </span>
-                        <span className="text-[10px] text-zinc-500 tracking-tight">
-                          {ioc.threat_type}
-                        </span>
+                        <span className="font-semibold text-zinc-100">{ioc.malware_family || '—'}</span>
+                        <span className="text-[10px] text-zinc-500">{threatLabel(ioc.threat_type)}</span>
                       </div>
                     </td>
-                    <td className="py-2 px-3">
+                    <td className="py-1.5 px-3">
                       <SeverityTag severity={ioc.severity} />
                     </td>
-                    <td className="py-2 px-3">
-                      <span className="text-[11px] text-zinc-400 uppercase tracking-tight">
-                        {ioc.source.replace('_', ' ')}
-                      </span>
-                    </td>
-                    <td className="py-2 px-3 text-[11px] text-zinc-500 whitespace-nowrap">
+                    <td className="py-1.5 px-3 text-[11px] text-zinc-400 whitespace-nowrap">{feedName(ioc.source)}</td>
+                    <td className="py-1.5 px-3 text-[11px] text-zinc-500 whitespace-nowrap" title={ioc.last_seen}>
                       {formatTimeAgo(ioc.last_seen)}
                     </td>
-                    <td className="py-2 px-3 text-right">
+                    <td className="py-1.5 px-3 text-right">
                       <button
                         onClick={() => onInvestigate(ioc.value)}
-                        className="inline-flex items-center gap-1 px-2 py-1 bg-[#151126] hover:bg-[#a855f7]/20 border border-[rgba(168,85,247,0.3)] hover:border-[#a855f7] text-[#c084fc] text-[10px] uppercase font-mono tracking-wider transition-colors"
+                        className="inline-flex items-center gap-1 px-2 py-1 border border-violet-dim hover:border-violet-neon hover:bg-violet-neon/20 text-telemetry text-[10px] uppercase tracking-wider"
                       >
-                        <span>PIVOT</span>
-                        <ExternalLink className="w-2.5 h-2.5" />
+                        Pivot <ExternalLink className="w-2.5 h-2.5" />
                       </button>
                     </td>
                   </tr>
                 );
-              })
-            )}
-          </tbody>
-        </table>
+              })}
+            </tbody>
+          </table>
+        )}
       </div>
-    </CyberCard>
+
+      <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-zinc-400">
+        <span>
+          {fmtNum(total)} indicators · page {Math.min(page, pages)} / {fmtNum(pages)}
+        </span>
+        <div className="flex items-center gap-2">
+          <label className="flex items-center gap-1">
+            Rows
+            <select
+              value={limit}
+              onChange={(e) => setFilter(() => setLimit(Number(e.target.value)))}
+              aria-label="Rows per page"
+              className="bg-void-deep border border-violet-dim px-1 py-0.5 text-zinc-200 outline-none"
+            >
+              {PAGE_SIZES.map((n) => (
+                <option key={n} value={n}>
+                  {n}
+                </option>
+              ))}
+            </select>
+          </label>
+          <button
+            onClick={() => setPage((p) => Math.max(1, p - 1))}
+            disabled={page <= 1}
+            className="inline-flex items-center gap-1 px-2 py-1 border border-violet-dim hover:border-violet-neon disabled:opacity-30"
+          >
+            <ChevronLeft className="w-3 h-3" /> Previous
+          </button>
+          <button
+            onClick={() => setPage((p) => Math.min(pages, p + 1))}
+            disabled={page >= pages}
+            className="inline-flex items-center gap-1 px-2 py-1 border border-violet-dim hover:border-violet-neon disabled:opacity-30"
+          >
+            Next <ChevronRight className="w-3 h-3" />
+          </button>
+        </div>
+      </div>
+    </div>
   );
 }

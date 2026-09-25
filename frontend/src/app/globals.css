@@ -1,62 +1,98 @@
 @import "tailwindcss";
+@import "react-grid-layout/css/styles.css";
+
+/* Design tokens (CONTRACTS.md §4, MILESTONE_2 §3.1) exposed as Tailwind
+   utilities: bg-void, bg-void-surface, border-violet-dim, text-violet-neon,
+   text-telemetry, bg-severity-critical, font-mono, ... */
+@theme {
+  --color-void: #050508;
+  --color-void-surface: #0c0a14;
+  --color-void-hover: #131020;
+  --color-void-deep: #07050d;
+  --color-violet-neon: #a855f7;
+  --color-violet-deep: #7c3aed;
+  --color-violet-dim: rgba(168, 85, 247, 0.25);
+  --color-violet-bright: rgba(168, 85, 247, 0.6);
+  --color-telemetry: #c084fc;
+
+  --color-severity-critical: #ef4444;
+  --color-severity-high: #f97316;
+  --color-severity-medium: #eab308;
+  --color-severity-low: #06b6d4;
+  --color-severity-info: #64748b;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
 
 :root {
   --bg-void: #050508;
-  --surface-panel: #0c0a14;
-  --surface-hover: #131022;
-  --border-dim: rgba(168, 85, 247, 0.22);
-  --border-bright: rgba(168, 85, 247, 0.65);
+  --card-surface: #0c0a14;
+  --card-border: rgba(168, 85, 247, 0.25);
+  --card-border-hover: rgba(168, 85, 247, 0.6);
   --neon-purple: #a855f7;
   --deep-violet: #7c3aed;
+  --text-telemetry: #c084fc;
+  color-scheme: dark;
 }
 
 body {
-  background-color: var(--bg-void);
+  background-color: var(--color-void);
   color: #e4e4e7;
-  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font-sans);
   overflow-x: hidden;
 }
 
-/* Monospace font alias */
-.font-mono {
-  font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-}
-
-/* Background Cyberpunk Grid Pattern */
+/* Background cyberpunk grid */
 .bg-cyber-grid {
   background-size: 32px 32px;
-  background-image: 
+  background-image:
     linear-gradient(to right, rgba(168, 85, 247, 0.04) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(168, 85, 247, 0.04) 1px, transparent 1px);
 }
 
-/* Custom Tactical Scrollbars */
+/* Purple dot pattern shown behind the grid while the layout is editable */
+.bg-edit-dots {
+  background-image: radial-gradient(rgba(168, 85, 247, 0.28) 1px, transparent 1.2px);
+  background-size: 18px 18px;
+}
+
+/* Tactical scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
-
 ::-webkit-scrollbar-track {
   background: #07060c;
 }
-
 ::-webkit-scrollbar-thumb {
   background: rgba(168, 85, 247, 0.3);
-  border-radius: 0px;
+  border-radius: 0;
 }
-
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(168, 85, 247, 0.6);
 }
 
-/* Scanline decoration */
+/* Scanline accent overlay */
 .scanline {
-  background: linear-gradient(
-    to bottom,
-    rgba(255,255,255,0),
-    rgba(255,255,255,0) 50%,
-    rgba(0, 0, 0, 0.3) 50%,
-    rgba(0, 0, 0, 0.3)
-  );
+  background: linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, 0.3) 50%);
   background-size: 100% 4px;
+}
+
+/* --- react-grid-layout theming ------------------------------------------- */
+.react-grid-item.react-grid-placeholder {
+  background: rgba(168, 85, 247, 0.18);
+  border: 1px dashed rgba(168, 85, 247, 0.7);
+  border-radius: 0;
+  opacity: 1;
+}
+.react-grid-item > .react-resizable-handle {
+  z-index: 5;
+}
+.react-grid-item > .react-resizable-handle::after {
+  border-right-color: rgba(168, 85, 247, 0.8);
+  border-bottom-color: rgba(168, 85, 247, 0.8);
+}
+.react-grid-item.react-draggable-dragging > div {
+  box-shadow: 0 0 30px rgba(168, 85, 247, 0.35);
 }

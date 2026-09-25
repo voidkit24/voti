@@ -1,10 +1,16 @@
-// Data contracts shared with the Go backend engine (see milestones/CONTRACTS.md)
+// Data contracts shared with the Go backend engine (see milestones/CONTRACTS.md).
 
 export type IndicatorType = 'ipv4' | 'ipv6' | 'domain' | 'url' | 'sha256' | 'md5' | 'cve';
 
 export type SeverityLevel = 'critical' | 'high' | 'medium' | 'low' | 'info';
 
-export type FeedSource = 'cisa_kev' | 'threatfox' | 'urlhaus' | 'feodo_tracker' | 'alienvault_otx' | 'abuseipdb';
+export type FeedSource =
+  | 'cisa_kev'
+  | 'threatfox'
+  | 'urlhaus'
+  | 'feodo_tracker'
+  | 'alienvault_otx'
+  | 'abuseipdb';
 
 export interface Indicator {
   id: string;
@@ -14,15 +20,17 @@ export interface Indicator {
   malware_family: string;
   confidence: number;
   severity: SeverityLevel;
-  source: FeedSource | string;
+  source: FeedSource;
   first_seen: string;
   last_seen: string;
   tags: string[];
-  context?: {
+  context: {
     port?: number;
     asn?: string;
     country?: string;
-    [key: string]: unknown;
+    org?: string;
+    /** Upstream liveness ("online" / "offline") when the feed reports it. */
+    status?: string;
   };
 }
 
@@ -36,19 +44,25 @@ export interface CVEItem {
   required_action: string;
   due_date: string;
   known_ransomware_campaign_use: 'Known' | 'Unknown' | string;
-  notes?: string;
+  notes: string;
 }
 
+/** pending = first sync in flight; offline = engine running on embedded data. */
+export type FeedHealth = 'healthy' | 'degraded' | 'pending' | 'offline';
+
 export interface FeedStatus {
-  name: string;
-  status: 'healthy' | 'degraded' | 'syncing' | 'offline';
-  last_sync: string;
+  name: FeedSource;
+  status: FeedHealth;
+  /** null until the feed's first sync attempt completes. */
+  last_sync: string | null;
   count: number;
   sync_duration_ms: number;
 }
 
+export type EngineStatus = 'operational' | 'degraded' | 'initializing' | 'offline';
+
 export interface EngineStats {
-  status: string;
+  status: EngineStatus;
   uptime_seconds: number;
   memory_allocated_mb: number;
   goroutines_active: number;
@@ -58,23 +72,27 @@ export interface EngineStats {
 }
 
 export interface MatchedFeed {
-  feed: string;
+  feed: FeedSource;
   confidence: number;
   details: string;
 }
 
+export type Verdict = 'MALICIOUS' | 'SUSPICIOUS' | 'SAFE' | 'UNKNOWN';
+
 export interface TriageVerdict {
   query: string;
-  detected_type: IndicatorType | string;
-  verdict: 'MALICIOUS' | 'SUSPICIOUS' | 'SAFE' | 'UNKNOWN';
+  detected_type: IndicatorType;
+  verdict: Verdict;
   composite_score: number;
   defanged: string;
-  first_detected: string;
-  last_detected: string;
+  /** null when no feed lists the IOC. */
+  first_detected: string | null;
+  last_detected: string | null;
   threat_categories: string[];
   associated_malware: string[];
   matched_feeds: MatchedFeed[];
-  enrichment?: {
+  /** Sections that do not apply to the IOC type are omitted. */
+  enrichment: {
     geo?: {
       country?: string;
       country_code?: string;
@@ -82,9 +100,15 @@ export interface TriageVerdict {
       org?: string;
     };
     abuseipdb?: {
-      abuse_confidence_score?: number;
-      total_reports?: number;
+      abuse_confidence_score: number;
+      total_reports: number;
       last_reported_at?: string;
+      /** Present when the data is synthetic demo data (no API key configured). */
+      note?: string;
+    };
+    otx?: {
+      pulse_count: number;
+      pulses?: string[];
     };
   };
   defensive_artifacts: {
@@ -104,4 +128,21 @@ export interface IndicatorsResponse {
 export interface CVEResponse {
   total: number;
   cves: CVEItem[];
+}
+
+export interface MalwareFamiliesResponse {
+  total: number;
+  families: { name: string; count: number }[];
+}
+
+export interface DefangResponse {
+  defanged: string[];
+}
+
+/** Standard error body (CONTRACTS.md §3). */
+export interface ApiErrorBody {
+  error: true;
+  code: string;
+  message: string;
+  timestamp: string;
 }
