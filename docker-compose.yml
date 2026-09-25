@@ -1,6 +1,6 @@
 # ==============================================================================
-# VOTI: VOid Threat Intelligence Platform
-# Production-ready multi-service Docker Compose orchestration
+# VOTI: VOid Threat Intelligence — full platform in one command:
+#   cp .env.example .env && docker compose up --build
 # ==============================================================================
 
 services:
@@ -14,13 +14,20 @@ services:
     environment:
       - PORT=8080
       - SYNC_INTERVAL_MINUTES=${SYNC_INTERVAL_MINUTES:-30}
+      - OFFLINE_MODE=${OFFLINE_MODE:-false}
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+      - CORS_ALLOWED_ORIGINS=${CORS_ALLOWED_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}
+      - ABUSECH_AUTH_KEY=${ABUSECH_AUTH_KEY:-}
       - ABUSEIPDB_API_KEY=${ABUSEIPDB_API_KEY:-}
       - OTX_API_KEY=${OTX_API_KEY:-}
+      - GEOIP_ENABLED=${GEOIP_ENABLED:-false}
     restart: unless-stopped
+    # The image is FROM scratch (no shell or wget); the binary probes itself.
     healthcheck:
-      test: ["CMD", "wget", "--spider", "-q", "http://localhost:8080/api/v1/health"]
+      test: ["CMD", "/voti-engine", "-healthcheck"]
       interval: 15s
       timeout: 5s
+      start_period: 10s
       retries: 3
     networks:
       - voti-network
@@ -29,11 +36,13 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
+      args:
+        # Baked into the browser bundle: must be the engine URL as seen from
+        # the analyst's browser, not the container network.
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8080}
     container_name: voti-dashboard
     ports:
       - "3000:3000"
-    environment:
-      - NEXT_PUBLIC_API_URL=http://localhost:8080
     depends_on:
       backend:
         condition: service_started
