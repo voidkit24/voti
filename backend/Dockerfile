@@ -1,38 +1,27 @@
+# syntax=docker/dockerfile:1
 # ==============================================================================
-# Multi-stage Dockerfile for VOTI Golang Engine
-# Produces an ultra-lightweight, secure container image (~20MB)
+# VOTI Go engine: static binary on scratch (~10MB image).
 # ==============================================================================
 
-FROM golang:1.24-alpine AS builder
-
-WORKDIR /build
-
-# Install git and SSL certificates
-RUN apk add --no-cache git ca-certificates tzdata
-
+# go.mod requires Go 1.27.1, so the builder must be 1.27+.
+FROM golang:1.27-alpine AS build
+ARG TARGETOS=linux
+ARG TARGETARCH
+WORKDIR /src
+RUN apk add --no-cache ca-certificates
 COPY go.mod go.sum* ./
-RUN go mod download || true
-
+RUN go mod download
 COPY . .
+RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH \
+    go build -trimpath -ldflags="-w -s" -o /out/voti-engine ./cmd/server
 
-# Build statically compiled binary with symbols stripped for minimal size
-RUN CGO_ENABLED=0 GOOS=linux go build -ldflags="-w -s" -o /build/voti-engine ./cmd/server/main.go
-
-# ------------------------------------------------------------------------------
-# Final Runtime Container
-# ------------------------------------------------------------------------------
-FROM alpine:3.20
-
-WORKDIR /app
-
-# Ensure CA certificates are present for TLS connections to public threat feeds
-RUN apk add --no-cache ca-certificates tzdata && \
-    addgroup -S voti && adduser -S voti -G voti
-
-COPY --from=builder /build/voti-engine /app/voti-engine
-
-USER voti
-
+FROM scratch
+# CA roots are needed to fetch the HTTPS threat feeds.
+COPY --from=build /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
+COPY --from=build /out/voti-engine /voti-engine
+USER 65534:65534
+ENV PORT=8080 LOG_FORMAT=json
 EXPOSE 8080
-
-ENTRYPOINT ["/app/voti-engine"]
+# The binary probes its own /api/v1/health, as scratch has no curl/wget.
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 CMD ["/voti-engine", "-healthcheck"]
+ENTRYPOINT ["/voti-engine"]

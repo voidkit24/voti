@@ -1,0 +1,722 @@
+{
+  "1930126": [
+    {
+      "ioc_value": "https://files-3.payload-host.test/dl/011e39ef.zip",
+      "ioc_type": "url",
+      "threat_type": "payload_delivery",
+      "malware": "win.lumma",
+      "malware_alias": null,
+      "malware_printable": "Lumma Stealer",
+      "first_seen_utc": "2026-09-19 20:36:17",
+      "last_seen_utc": null,
+      "confidence_level": 100,
+      "is_compromised": false,
+      "reference": null,
+      "tags": "Lumma Stealer,zip",
+      "anonymous": 0,
+      "reporter": "voti_sample"
+    }
+  ],
+  "1930123": [
+    {
+      "ioc_value": "https://files-2.payload-host.test/dl/6ca202c8.zip",
+      "ioc_type": "url",
+      "threat_type": "payload_delivery",
+      "malware": "js.clearfake",
+      "malware_alias": null,
+      "malware_printable": "ClearFake",
+      "first_seen_utc": "2026-09-21 05:04:16",
+      "last_seen_utc": null,
+      "confidence_level": 100,
+      "is_compromised": false,
+      "reference": null,
+      "tags": "ClearFake,zip",
+      "anonymous": 0,
+      "reporter": "voti_sample"
+    }
+  ],
+  "1930119": [
+    {
+      "ioc_value": "https://files-1.payload-host.test/dl/bb82030d.zip",
+      "ioc_type": "url",
+      "threat_type": "payload_delivery",
+      "malware": "win.remcos",
+      "malware_alias": null,
+      "malware_printable": "Remcos",
+      "first_seen_utc": "2026-09-22 22:37:08",
+      "last_seen_utc": "2026-09-22 22:37:08",
+      "confidence_level": 100,
+      "is_compromised": false,
+      "reference": null,
+      "tags": "Remcos,zip",
+      "anonymous": 0,
+      "reporter": "voti_sample"
+    }
+  ],
+  "1930115": [
+    {
+      "ioc_value": "https://files-0.payload-host.test/dl/9dc02223.zip",
+      "ioc_type": "url",
+      "threat_type": "payload_delivery",
+      "malware": "win.asyncrat",
+      "malware_alias": null,
+      "malware_printable": "AsyncRAT",
+      "first_seen_utc": "2026-09-24 15:43:39",
+      "last_seen_utc": "2026-09-24 15:43:39",
+      "confidence_level": 50,
+      "is_compromised": false,
+      "reference": null,
+      "tags": "AsyncRAT,zip",
+      "anonymous": 0,
+      "reporter": "voti_sample"
+    }
+  ],
+  "1930110": [
+    {
+      "ioc_value": "b553339fdb69e1f66895541c6a094ac9",
+      "ioc_type": "md5_hash",
+      "threat_type": "payload",
+      "malware": "win.agent_tesla",
+      "malware_alias": null,
+      "malware_printable": "Agent Tesla",
+      "first_seen_utc": "2026-09-19 12:47:19",
+      "last_seen_utc": null,
+      "confidence_level": 75,
+      "is_compromised": false,
+      "reference": null,
+      "tags": "Agent Tesla",
+      "anonymous": 0,
+      "reporter": "voti_sample"
+    }
+  ],
+  "1930105": [
+    {
+      "ioc_value": "805c7573e528b2ecfcdf55cbbce236d9",
+      "ioc_type": "md5_hash",
+      "threat_type": "payload",
+      "malware": "elf.mirai",
+      "malware_alias": null,
+      "malware_printable": "Mirai",
+      "first_seen_utc": "2026-09-22 14:04:37",
+      "last_seen_utc": "2026-09-22 14:04:37",
+      "confidence_level": 75,
+      "is_compromised": false,
+      "reference": null,
+      "tags": "Mirai",
+      "anonymous": 0,
+      "reporter": "voti_sample"
+    }
+  ],
+  "1930104": [
+    {
+      "ioc_value": "bde45dc5928c30af3c5b6282349bf995",
+      "ioc_type": "md5_hash",
+      "threat_type": "payload",
+      "malware": "win.lumma",
+      "malware_alias": null,
+      "malware_printable": "Lumma Stealer",
+      "first_seen_utc": "2026-09-22 05:38:24",
+      "last_seen_utc": "2026-09-22 05:38:24",
+      "confidence_level": 75,
+      "is_compromised": false,
+      "reference": null,
+      "tags": "Lumma Stealer",
+      "anonymous": 0,
+      "reporter": "voti_sample"
+    }
+  ],
+  "1930101": [
+    {
+      "ioc_value": "7fc5cb6de35524cbcc1158283262245e",
+      "ioc_type": "md5_hash",
+      "threat_type": "payload",
+      "malware": "js.clearfake",
+      "malware_alias": null,
+      "malware_printable": "ClearFake",
+      "first_seen_utc": "2026-09-21 15:41:50",
+      "last_seen_utc": null,
+      "confidence_level": 75,
+      "is_compromised": false,
+      "reference": null,
+      "tags": "ClearFake",
+      "anonymous": 0,
+      "reporter": "voti_sample"
+    }
+  ],
+  "1930097": [
+    {
+      "ioc_value": "cff25c23f26644d88ae73bf720ada5922b6b54a57bb26ea3cef81f845d909aa7",
+      "ioc_type": "sha256_hash",
+      "threat_type": "payload",
+      "malware": "win.sliver",
+      "malware_alias": null,
+      "malware_printable": "Sliver",
+      "first_seen_utc": "2026-09-18 01:59:08",
+      "last_seen_utc": "2026-09-18 01:59:08",
+      "confidence_level": 100,
+      "is_compromised": false,
+      "reference": null,
+      "tags": "Sliver,exe",
+      "anonymous": 0,
+      "reporter": "voti_sample"
+    }
+  ],
+  "1930094": [
+    {
+      "ioc_value": "e1d461d34e9bbf77518f712083f704cc5b34774f213b1a101cdb983138c52b84",
+      "ioc_type": "sha256_hash",
+      "threat_type": "payload",
+      "malware": "win.agent_tesla",
+      "malware_alias": null,
+      "malware_printable": "Agent Tesla",
+      "first_seen_utc": "2026-09-22 08:34:17",
+      "last_seen_utc": "2026-09-22 08:34:17",
+      "confidence_level": 100,
+      "is_compromised": false,
+      "reference": null,
+      "tags": "Agent Tesla,exe",
+      "anonymous": 0,
+      "reporter": "voti_sample"
+    }
+  ],
+  "1930089": [
+    {
+      "ioc_value": "dc2655a3ab8a854987bf5c657493be7a415e70f2218b2ac72104f2e1729feec8",
+      "ioc_type": "sha256_hash",
+      "threat_type": "payload",
+      "malware": "elf.mirai",
+      "malware_alias": null,
+      "malware_printable": "Mirai",
+      "first_seen_utc": "2026-09-20 22:05:41",
+      "last_seen_utc": "2026-09-20 22:05:41",
+      "confidence_level": 100,
+      "is_compromised": false,
+      "reference": null,
+      "tags": "Mirai,exe",
+      "anonymous": 0,
+      "reporter": "voti_sample"
+    }
+  ],
+  "1930086": [
+    {
+      "ioc_value": "c4f3fcd90585a86210ce24d0605023f277ef8a62c11b34a112ebb2fb45e1040f",
+      "ioc_type": "sha256_hash",
+      "threat_type": "payload",
+      "malware": "win.lumma",
+      "malware_alias": null,
+      "malware_printable": "Lumma Stealer",
+      "first_seen_utc": "2026-09-20 01:16:26",
+      "last_seen_utc": "2026-09-20 01:16:26",
+      "confidence_level": 100,
+      "is_compromised": false,
+      "reference": null,
+      "tags": "Lumma Stealer,exe",
+      "anonymous": 0,
+      "reporter": "voti_sample"
+    }
+  ],
+  "1930083": [
+    {
+      "ioc_value": "4ff5a360d294c0a13a3d6435a9fea8a77ab38772fcaca0ecc260ae0fa0b3e730",
+      "ioc_type": "sha256_hash",
+      "threat_type": "payload",
+      "malware": "js.clearfake",
+      "malware_alias": null,
+      "malware_printable": "ClearFake",
+      "first_seen_utc": "2026-09-18 17:20:18",
+      "last_seen_utc": "2026-09-18 17:20:18",
+      "confidence_level": 100,
+      "is_compromised": false,
+      "reference": null,
+      "tags": "ClearFake,exe",
+      "anonymous": 0,
+      "reporter": "voti_sample"
+    }
+  ],
+  "1930080": [
+    {
+      "ioc_value": "be3b6f4cbef174ae058ae62c541ebc02c6efc9bc8a1ca1a8f8110b0535dc97a6",
+      "ioc_type": "sha256_hash",
+      "threat_type": "payload",
+      "malware": "win.remcos",
+      "malware_alias": null,
+      "malware_printable": "Remcos",
+      "first_seen_utc": "2026-09-22 23:58:15",
+      "last_seen_utc": "2026-09-22 23:58:15",
+      "confidence_level": 100,
+      "is_compromised": false,
+      "reference": null,
+      "tags": "Remcos,exe",
+      "anonymous": 0,
+      "reporter": "voti_sample"
+    }
+  ],
+  "1930079": [
+    {
+      "ioc_value": "b1565820a5cdac40e0520d23f9d0b1497f240ddc51d72eac6423d97d952d444f",
+      "ioc_type": "sha256_hash",
+      "threat_type": "payload",
+      "malware": "win.asyncrat",
+      "malware_alias": null,
+      "malware_printable": "AsyncRAT",
+      "first_seen_utc": "2026-09-19 22:13:44",
+      "last_seen_utc": null,
+      "confidence_level": 100,
+      "is_compromised": false,
+      "reference": null,
+      "tags": "AsyncRAT,exe",
+      "anonymous": 0,
+      "reporter": "voti_sample"
+    }
+  ],
+  "1930076": [
+    {
+      "ioc_value": "9287e236363ff0dc46eba9164816422f67bdbd79f813e1582e8fcb4025753c69",
+      "ioc_type": "sha256_hash",
+      "threat_type": "payload",
+      "malware": "win.cobalt_strike",
+      "malware_alias": null,
+      "malware_printable": "Cobalt Strike",
+      "first_seen_utc": "2026-09-23 02:12:51",
+      "last_seen_utc": null,
+      "confidence_level": 100,
+      "is_compromised": false,
+      "reference": null,
+      "tags": "Cobalt Strike,exe",
+      "anonymous": 0,
+      "reporter": "voti_sample"
+    }
+  ],
+  "1930072": [
+    {
+      "ioc_value": "192.0.2.226:443",
+      "ioc_type": "ip:port",
+      "threat_type": "botnet_cc",
+      "malware": "win.cobalt_strike",
+      "malware_alias": null,
+      "malware_printable": "Cobalt Strike",
+      "first_seen_utc": "2026-09-22 18:59:24",
+      "last_seen_utc": "2026-09-22 18:59:24",
+      "confidence_level": 100,
+      "is_compromised": false,
+      "reference": null,
+      "tags": "Cobalt Strike,c2",
+      "anonymous": 0,
+      "reporter": "voti_sample"
+    }
+  ],
+  "1930067": [
+    {
+      "ioc_value": "203.0.113.219:443",
+      "ioc_type": "ip:port",
+      "threat_type": "botnet_cc",
+      "malware": "win.sliver",
+      "malware_alias": null,
+      "malware_printable": "Sliver",
+      "first_seen_utc": "2026-09-19 03:19:12",
+      "last_seen_utc": null,
+      "confidence_level": 75,
+      "is_compromised": false,
+      "reference": null,
+      "tags": "Sliver,c2",
+      "anonymous": 0,
+      "reporter": "voti_sample"
+    }
+  ],
+  "1930064": [
+    {
+      "ioc_value": "198.51.100.212:4444",
+      "ioc_type": "ip:port",
+      "threat_type": "botnet_cc",
+      "malware": "win.agent_tesla",
+      "malware_alias": null,
+      "malware_printable": "Agent Tesla",
+      "first_seen_utc": "2026-09-23 04:02:42",
+      "last_seen_utc": null,
+      "confidence_level": 75,
+      "is_compromised": false,
+      "reference": null,
+      "tags": "Agent Tesla,c2",
+      "anonymous": 0,
+      "reporter": "voti_sample"
+    }
+  ],
+  "1930062": [
+    {
+      "ioc_value": "192.0.2.205:8443",
+      "ioc_type": "ip:port",
+      "threat_type": "botnet_cc",
+      "malware": "elf.mirai",
+      "malware_alias": null,
+      "malware_printable": "Mirai",
+      "first_seen_utc": "2026-09-20 23:06:48",
+      "last_seen_utc": "2026-09-20 23:06:48",
+      "confidence_level": 100,
+      "is_compromised": false,
+      "reference": null,
+      "tags": "Mirai,c2",
+      "anonymous": 0,
+      "reporter": "voti_sample"
+    }
+  ],
+  "1930060": [
+    {
+      "ioc_value": "203.0.113.198:4444",
+      "ioc_type": "ip:port",
+      "threat_type": "botnet_cc",
+      "malware": "win.lumma",
+      "malware_alias": null,
+      "malware_printable": "Lumma Stealer",
+      "first_seen_utc": "2026-09-20 02:43:59",
+      "last_seen_utc": "2026-09-20 02:43:59",
+      "confidence_level": 100,
+      "is_compromised": false,
+      "reference": null,
+      "tags": "Lumma Stealer,c2",
+      "anonymous": 0,
+      "reporter": "voti_sample"
+    }
+  ],
+  "1930055": [
+    {
+      "ioc_value": "198.51.100.191:50050",
+      "ioc_type": "ip:port",
+      "threat_type": "botnet_cc",
+      "malware": "js.clearfake",
+      "malware_alias": null,
+      "malware_printable": "ClearFake",
+      "first_seen_utc": "2026-09-20 11:39:13",
+      "last_seen_utc": "2026-09-20 11:39:13",
+      "confidence_level": 100,
+      "is_compromised": false,
+      "reference": null,
+      "tags": "ClearFake,c2",
+      "anonymous": 0,
+      "reporter": "voti_sample"
+    }
+  ],
+  "1930054": [
+    {
+      "ioc_value": "192.0.2.184:50050",
+      "ioc_type": "ip:port",
+      "threat_type": "botnet_cc",
+      "malware": "win.remcos",
+      "malware_alias": null,
+      "malware_printable": "Remcos",
+      "first_seen_utc": "2026-09-19 21:52:16",
+      "last_seen_utc": null,
+      "confidence_level": 75,
+      "is_compromised": false,
+      "reference": null,
+      "tags": "Remcos,c2",
+      "anonymous": 0,
+      "reporter": "voti_sample"
+    }
+  ],
+  "1930052": [
+    {
+      "ioc_value": "203.0.113.177:8443",
+      "ioc_type": "ip:port",
+      "threat_type": "botnet_cc",
+      "malware": "win.asyncrat",
+      "malware_alias": null,
+      "malware_printable": "AsyncRAT",
+      "first_seen_utc": "2026-09-18 04:06:14",
+      "last_seen_utc": "2026-09-18 04:06:14",
+      "confidence_level": 100,
+      "is_compromised": false,
+      "reference": null,
+      "tags": "AsyncRAT,c2",
+      "anonymous": 0,
+      "reporter": "voti_sample"
+    }
+  ],
+  "1930050": [
+    {
+      "ioc_value": "198.51.100.170:4444",
+      "ioc_type": "ip:port",
+      "threat_type": "botnet_cc",
+      "malware": "win.cobalt_strike",
+      "malware_alias": null,
+      "malware_printable": "Cobalt Strike",
+      "first_seen_utc": "2026-09-21 21:54:49",
+      "last_seen_utc": null,
+      "confidence_level": 75,
+      "is_compromised": false,
+      "reference": null,
+      "tags": "Cobalt Strike,c2",
+      "anonymous": 0,
+      "reporter": "voti_sample"
+    }
+  ],
+  "1930045": [
+    {
+      "ioc_value": "mirai-7f175c.c2-panel.example",
+      "ioc_type": "domain",
+      "threat_type": "botnet_cc",
+      "malware": "elf.mirai",
+      "malware_alias": null,
+      "malware_printable": "Mirai",
+      "first_seen_utc": "2026-09-22 19:28:35",
+      "last_seen_utc": "2026-09-22 19:28:35",
+      "confidence_level": 75,
+      "is_compromised": false,
+      "reference": null,
+      "tags": "Mirai,domain",
+      "anonymous": 0,
+      "reporter": "voti_sample"
+    }
+  ],
+  "1930040": [
+    {
+      "ioc_value": "lumma-stealer-6aa003.c2-panel.example",
+      "ioc_type": "domain",
+      "threat_type": "payload_delivery",
+      "malware": "win.lumma",
+      "malware_alias": null,
+      "malware_printable": "Lumma Stealer",
+      "first_seen_utc": "2026-09-22 23:29:05",
+      "last_seen_utc": "2026-09-22 23:29:05",
+      "confidence_level": 100,
+      "is_compromised": false,
+      "reference": null,
+      "tags": "Lumma Stealer,domain",
+      "anonymous": 0,
+      "reporter": "voti_sample"
+    }
+  ],
+  "1930036": [
+    {
+      "ioc_value": "clearfake-cc89a0.c2-panel.example",
+      "ioc_type": "domain",
+      "threat_type": "botnet_cc",
+      "malware": "js.clearfake",
+      "malware_alias": null,
+      "malware_printable": "ClearFake",
+      "first_seen_utc": "2026-09-18 00:41:02",
+      "last_seen_utc": "2026-09-18 00:41:02",
+      "confidence_level": 75,
+      "is_compromised": false,
+      "reference": null,
+      "tags": "ClearFake,domain",
+      "anonymous": 0,
+      "reporter": "voti_sample"
+    }
+  ],
+  "1930032": [
+    {
+      "ioc_value": "remcos-ce66af.c2-panel.example",
+      "ioc_type": "domain",
+      "threat_type": "payload_delivery",
+      "malware": "win.remcos",
+      "malware_alias": null,
+      "malware_printable": "Remcos",
+      "first_seen_utc": "2026-09-18 12:44:33",
+      "last_seen_utc": "2026-09-18 12:44:33",
+      "confidence_level": 100,
+      "is_compromised": false,
+      "reference": null,
+      "tags": "Remcos,domain",
+      "anonymous": 0,
+      "reporter": "voti_sample"
+    }
+  ],
+  "1930031": [
+    {
+      "ioc_value": "asyncrat-f0b8e8.c2-panel.example",
+      "ioc_type": "domain",
+      "threat_type": "botnet_cc",
+      "malware": "win.asyncrat",
+      "malware_alias": null,
+      "malware_printable": "AsyncRAT",
+      "first_seen_utc": "2026-09-22 22:13:06",
+      "last_seen_utc": "2026-09-22 22:13:06",
+      "confidence_level": 100,
+      "is_compromised": false,
+      "reference": null,
+      "tags": "AsyncRAT,domain",
+      "anonymous": 0,
+      "reporter": "voti_sample"
+    }
+  ],
+  "1930028": [
+    {
+      "ioc_value": "cobalt-strike-56f892.c2-panel.example",
+      "ioc_type": "domain",
+      "threat_type": "payload_delivery",
+      "malware": "win.cobalt_strike",
+      "malware_alias": null,
+      "malware_printable": "Cobalt Strike",
+      "first_seen_utc": "2026-09-20 00:49:23",
+      "last_seen_utc": "2026-09-20 00:49:23",
+      "confidence_level": 75,
+      "is_compromised": false,
+      "reference": null,
+      "tags": "Cobalt Strike,domain",
+      "anonymous": 0,
+      "reporter": "voti_sample"
+    }
+  ],
+  "1930025": [
+    {
+      "ioc_value": "sliver-82396a.c2-panel.example",
+      "ioc_type": "domain",
+      "threat_type": "botnet_cc",
+      "malware": "win.sliver",
+      "malware_alias": null,
+      "malware_printable": "Sliver",
+      "first_seen_utc": "2026-09-20 01:45:56",
+      "last_seen_utc": "2026-09-20 01:45:56",
+      "confidence_level": 100,
+      "is_compromised": false,
+      "reference": null,
+      "tags": "Sliver,domain",
+      "anonymous": 0,
+      "reporter": "voti_sample"
+    }
+  ],
+  "1930022": [
+    {
+      "ioc_value": "agent-tesla-79b98f.c2-panel.example",
+      "ioc_type": "domain",
+      "threat_type": "payload_delivery",
+      "malware": "win.agent_tesla",
+      "malware_alias": null,
+      "malware_printable": "Agent Tesla",
+      "first_seen_utc": "2026-09-22 03:45:59",
+      "last_seen_utc": "2026-09-22 03:45:59",
+      "confidence_level": 100,
+      "is_compromised": false,
+      "reference": null,
+      "tags": "Agent Tesla,domain",
+      "anonymous": 0,
+      "reporter": "voti_sample"
+    }
+  ],
+  "1930019": [
+    {
+      "ioc_value": "mirai-25f682.c2-panel.example",
+      "ioc_type": "domain",
+      "threat_type": "botnet_cc",
+      "malware": "elf.mirai",
+      "malware_alias": null,
+      "malware_printable": "Mirai",
+      "first_seen_utc": "2026-09-22 13:01:27",
+      "last_seen_utc": "2026-09-22 13:01:27",
+      "confidence_level": 50,
+      "is_compromised": false,
+      "reference": null,
+      "tags": "Mirai,domain",
+      "anonymous": 0,
+      "reporter": "voti_sample"
+    }
+  ],
+  "1930017": [
+    {
+      "ioc_value": "lumma-stealer-af327a.c2-panel.example",
+      "ioc_type": "domain",
+      "threat_type": "payload_delivery",
+      "malware": "win.lumma",
+      "malware_alias": null,
+      "malware_printable": "Lumma Stealer",
+      "first_seen_utc": "2026-09-21 19:53:05",
+      "last_seen_utc": null,
+      "confidence_level": 50,
+      "is_compromised": false,
+      "reference": null,
+      "tags": "Lumma Stealer,domain",
+      "anonymous": 0,
+      "reporter": "voti_sample"
+    }
+  ],
+  "1930015": [
+    {
+      "ioc_value": "clearfake-f451a6.c2-panel.example",
+      "ioc_type": "domain",
+      "threat_type": "botnet_cc",
+      "malware": "js.clearfake",
+      "malware_alias": null,
+      "malware_printable": "ClearFake",
+      "first_seen_utc": "2026-09-18 20:33:50",
+      "last_seen_utc": "2026-09-18 20:33:50",
+      "confidence_level": 50,
+      "is_compromised": false,
+      "reference": null,
+      "tags": "ClearFake,domain",
+      "anonymous": 0,
+      "reporter": "voti_sample"
+    }
+  ],
+  "1930010": [
+    {
+      "ioc_value": "remcos-e78810.c2-panel.example",
+      "ioc_type": "domain",
+      "threat_type": "payload_delivery",
+      "malware": "win.remcos",
+      "malware_alias": null,
+      "malware_printable": "Remcos",
+      "first_seen_utc": "2026-09-23 06:04:27",
+      "last_seen_utc": null,
+      "confidence_level": 75,
+      "is_compromised": false,
+      "reference": null,
+      "tags": "Remcos,domain",
+      "anonymous": 0,
+      "reporter": "voti_sample"
+    }
+  ],
+  "1930008": [
+    {
+      "ioc_value": "asyncrat-8b5363.c2-panel.example",
+      "ioc_type": "domain",
+      "threat_type": "botnet_cc",
+      "malware": "win.asyncrat",
+      "malware_alias": null,
+      "malware_printable": "AsyncRAT",
+      "first_seen_utc": "2026-09-21 15:11:00",
+      "last_seen_utc": null,
+      "confidence_level": 100,
+      "is_compromised": false,
+      "reference": null,
+      "tags": "AsyncRAT,domain",
+      "anonymous": 0,
+      "reporter": "voti_sample"
+    }
+  ],
+  "1930004": [
+    {
+      "ioc_value": "cobalt-strike-0ad52e.c2-panel.example",
+      "ioc_type": "domain",
+      "threat_type": "payload_delivery",
+      "malware": "win.cobalt_strike",
+      "malware_alias": null,
+      "malware_printable": "Cobalt Strike",
+      "first_seen_utc": "2026-09-18 11:51:27",
+      "last_seen_utc": "2026-09-18 11:51:27",
+      "confidence_level": 50,
+      "is_compromised": false,
+      "reference": null,
+      "tags": "Cobalt Strike,domain",
+      "anonymous": 0,
+      "reporter": "voti_sample"
+    }
+  ],
+  "1930003": [
+    {
+      "ioc_value": "192.0.2.15:443",
+      "ioc_type": "ip:port",
+      "threat_type": "botnet_cc",
+      "malware": "win.qakbot",
+      "malware_alias": null,
+      "malware_printable": "QakBot",
+      "first_seen_utc": "2026-09-24 00:48:38",
+      "last_seen_utc": "2026-09-24 00:48:38",
+      "confidence_level": 85,
+      "is_compromised": false,
+      "reference": null,
+      "tags": "c2,QakBot,BlackBasta",
+      "anonymous": 0,
+      "reporter": "voti_sample"
+    }
+  ]
+}

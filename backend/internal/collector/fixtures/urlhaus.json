@@ -1,0 +1,517 @@
+{
+  "3900166": [
+    {
+      "dateadded": "2026-09-14 15:23:02 UTC",
+      "url": "http://cdn34.malware-delivery.example/update.exe",
+      "url_status": "online",
+      "last_online": "2026-09-14 18:23:00 UTC",
+      "threat": "malware_download",
+      "tags": null,
+      "urlhaus_link": "https://urlhaus.abuse.ch/url/3900166/",
+      "reporter": "voti_sample"
+    }
+  ],
+  "3900159": [
+    {
+      "dateadded": "2026-09-21 00:54:54 UTC",
+      "url": "http://198.51.100.221:11242/x86_64",
+      "url_status": "online",
+      "last_online": "2026-09-21 03:54:00 UTC",
+      "threat": "malware_download",
+      "tags": [
+        "Mirai",
+        "elf",
+        "mips"
+      ],
+      "urlhaus_link": "https://urlhaus.abuse.ch/url/3900159/",
+      "reporter": "voti_sample"
+    }
+  ],
+  "3900154": [
+    {
+      "dateadded": "2026-09-14 16:35:58 UTC",
+      "url": "http://cdn32.malware-delivery.example/bin.sh",
+      "url_status": "offline",
+      "last_online": null,
+      "threat": "malware_download",
+      "tags": [
+        "Mozi",
+        "elf"
+      ],
+      "urlhaus_link": "https://urlhaus.abuse.ch/url/3900154/",
+      "reporter": "voti_sample"
+    }
+  ],
+  "3900147": [
+    {
+      "dateadded": "2026-09-18 03:54:41 UTC",
+      "url": "http://203.0.113.207:36405/i",
+      "url_status": "online",
+      "last_online": "2026-09-18 06:54:00 UTC",
+      "threat": "malware_download",
+      "tags": [
+        "SmokeLoader",
+        "exe"
+      ],
+      "urlhaus_link": "https://urlhaus.abuse.ch/url/3900147/",
+      "reporter": "voti_sample"
+    }
+  ],
+  "3900146": [
+    {
+      "dateadded": "2026-09-24 21:58:15 UTC",
+      "url": "https://cdn30.malware-delivery.example/bins/mozi.m",
+      "url_status": "online",
+      "last_online": "2026-09-24 23:58:00 UTC",
+      "threat": "malware_download",
+      "tags": [
+        "Gafgyt"
+      ],
+      "urlhaus_link": "https://urlhaus.abuse.ch/url/3900146/",
+      "reporter": "voti_sample"
+    }
+  ],
+  "3900145": [
+    {
+      "dateadded": "2026-09-14 18:24:01 UTC",
+      "url": "http://192.0.2.193:24676/load.ps1",
+      "url_status": "online",
+      "last_online": "2026-09-14 21:24:00 UTC",
+      "threat": "malware_download",
+      "tags": [
+        "32-bit",
+        "elf",
+        "arm"
+      ],
+      "urlhaus_link": "https://urlhaus.abuse.ch/url/3900145/",
+      "reporter": "voti_sample"
+    }
+  ],
+  "3900142": [
+    {
+      "dateadded": "2026-09-11 02:04:54 UTC",
+      "url": "http://cdn28.malware-delivery.example/arm7",
+      "url_status": "offline",
+      "last_online": null,
+      "threat": "malware_download",
+      "tags": [
+        "Emotet",
+        "doc"
+      ],
+      "urlhaus_link": "https://urlhaus.abuse.ch/url/3900142/",
+      "reporter": "voti_sample"
+    }
+  ],
+  "3900138": [
+    {
+      "dateadded": "2026-09-23 17:29:30 UTC",
+      "url": "http://198.51.100.179:22539/sshd",
+      "url_status": "online",
+      "last_online": "2026-09-23 20:29:00 UTC",
+      "threat": "malware_download",
+      "tags": [
+        "AsyncRAT",
+        "exe"
+      ],
+      "urlhaus_link": "https://urlhaus.abuse.ch/url/3900138/",
+      "reporter": "voti_sample"
+    }
+  ],
+  "3900131": [
+    {
+      "dateadded": "2026-09-24 01:27:14 UTC",
+      "url": "http://cdn26.malware-delivery.example/payload.dll",
+      "url_status": "online",
+      "last_online": "2026-09-24 04:27:00 UTC",
+      "threat": "malware_download",
+      "tags": null,
+      "urlhaus_link": "https://urlhaus.abuse.ch/url/3900131/",
+      "reporter": "voti_sample"
+    }
+  ],
+  "3900127": [
+    {
+      "dateadded": "2026-09-18 20:58:25 UTC",
+      "url": "https://203.0.113.165:11474/invoice.zip",
+      "url_status": "online",
+      "last_online": "2026-09-18 23:58:00 UTC",
+      "threat": "malware_download",
+      "tags": [
+        "Mirai",
+        "elf",
+        "mips"
+      ],
+      "urlhaus_link": "https://urlhaus.abuse.ch/url/3900127/",
+      "reporter": "voti_sample"
+    }
+  ],
+  "3900125": [
+    {
+      "dateadded": "2026-09-12 21:12:06 UTC",
+      "url": "http://cdn24.malware-delivery.example/update.exe",
+      "url_status": "offline",
+      "last_online": null,
+      "threat": "malware_download",
+      "tags": [
+        "Mozi",
+        "elf"
+      ],
+      "urlhaus_link": "https://urlhaus.abuse.ch/url/3900125/",
+      "reporter": "voti_sample"
+    }
+  ],
+  "3900121": [
+    {
+      "dateadded": "2026-09-21 00:58:19 UTC",
+      "url": "http://192.0.2.151:6343/x86_64",
+      "url_status": "online",
+      "last_online": "2026-09-21 03:58:00 UTC",
+      "threat": "malware_download",
+      "tags": [
+        "SmokeLoader",
+        "exe"
+      ],
+      "urlhaus_link": "https://urlhaus.abuse.ch/url/3900121/",
+      "reporter": "voti_sample"
+    }
+  ],
+  "3900118": [
+    {
+      "dateadded": "2026-09-22 20:06:50 UTC",
+      "url": "http://cdn22.malware-delivery.example/bin.sh",
+      "url_status": "online",
+      "last_online": "2026-09-22 23:06:00 UTC",
+      "threat": "malware_download",
+      "tags": [
+        "Gafgyt"
+      ],
+      "urlhaus_link": "https://urlhaus.abuse.ch/url/3900118/",
+      "reporter": "voti_sample"
+    }
+  ],
+  "3900112": [
+    {
+      "dateadded": "2026-09-15 00:44:27 UTC",
+      "url": "http://198.51.100.137:50329/i",
+      "url_status": "online",
+      "last_online": "2026-09-15 03:44:00 UTC",
+      "threat": "malware_download",
+      "tags": [
+        "32-bit",
+        "elf",
+        "arm"
+      ],
+      "urlhaus_link": "https://urlhaus.abuse.ch/url/3900112/",
+      "reporter": "voti_sample"
+    }
+  ],
+  "3900107": [
+    {
+      "dateadded": "2026-09-17 22:51:25 UTC",
+      "url": "https://cdn20.malware-delivery.example/bins/mozi.m",
+      "url_status": "offline",
+      "last_online": null,
+      "threat": "malware_download",
+      "tags": [
+        "Emotet",
+        "doc"
+      ],
+      "urlhaus_link": "https://urlhaus.abuse.ch/url/3900107/",
+      "reporter": "voti_sample"
+    }
+  ],
+  "3900099": [
+    {
+      "dateadded": "2026-09-10 22:40:51 UTC",
+      "url": "http://203.0.113.123:43477/load.ps1",
+      "url_status": "online",
+      "last_online": "2026-09-10 23:40:00 UTC",
+      "threat": "malware_download",
+      "tags": [
+        "AsyncRAT",
+        "exe"
+      ],
+      "urlhaus_link": "https://urlhaus.abuse.ch/url/3900099/",
+      "reporter": "voti_sample"
+    }
+  ],
+  "3900095": [
+    {
+      "dateadded": "2026-09-22 06:10:15 UTC",
+      "url": "http://cdn18.malware-delivery.example/arm7",
+      "url_status": "online",
+      "last_online": "2026-09-22 09:10:00 UTC",
+      "threat": "malware_download",
+      "tags": null,
+      "urlhaus_link": "https://urlhaus.abuse.ch/url/3900095/",
+      "reporter": "voti_sample"
+    }
+  ],
+  "3900092": [
+    {
+      "dateadded": "2026-09-17 23:46:01 UTC",
+      "url": "http://192.0.2.109:62004/sshd",
+      "url_status": "online",
+      "last_online": "2026-09-17 23:46:00 UTC",
+      "threat": "malware_download",
+      "tags": [
+        "Mirai",
+        "elf",
+        "mips"
+      ],
+      "urlhaus_link": "https://urlhaus.abuse.ch/url/3900092/",
+      "reporter": "voti_sample"
+    }
+  ],
+  "3900084": [
+    {
+      "dateadded": "2026-09-12 14:05:58 UTC",
+      "url": "http://cdn16.malware-delivery.example/payload.dll",
+      "url_status": "offline",
+      "last_online": null,
+      "threat": "malware_download",
+      "tags": [
+        "Mozi",
+        "elf"
+      ],
+      "urlhaus_link": "https://urlhaus.abuse.ch/url/3900084/",
+      "reporter": "voti_sample"
+    }
+  ],
+  "3900081": [
+    {
+      "dateadded": "2026-09-18 15:18:01 UTC",
+      "url": "https://198.51.100.95:43039/invoice.zip",
+      "url_status": "online",
+      "last_online": "2026-09-18 18:18:00 UTC",
+      "threat": "malware_download",
+      "tags": [
+        "SmokeLoader",
+        "exe"
+      ],
+      "urlhaus_link": "https://urlhaus.abuse.ch/url/3900081/",
+      "reporter": "voti_sample"
+    }
+  ],
+  "3900080": [
+    {
+      "dateadded": "2026-09-20 21:09:32 UTC",
+      "url": "http://cdn14.malware-delivery.example/update.exe",
+      "url_status": "online",
+      "last_online": "2026-09-20 23:09:00 UTC",
+      "threat": "malware_download",
+      "tags": [
+        "Gafgyt"
+      ],
+      "urlhaus_link": "https://urlhaus.abuse.ch/url/3900080/",
+      "reporter": "voti_sample"
+    }
+  ],
+  "3900078": [
+    {
+      "dateadded": "2026-09-18 10:59:17 UTC",
+      "url": "http://203.0.113.81:24332/x86_64",
+      "url_status": "online",
+      "last_online": "2026-09-18 13:59:00 UTC",
+      "threat": "malware_download",
+      "tags": [
+        "32-bit",
+        "elf",
+        "arm"
+      ],
+      "urlhaus_link": "https://urlhaus.abuse.ch/url/3900078/",
+      "reporter": "voti_sample"
+    }
+  ],
+  "3900074": [
+    {
+      "dateadded": "2026-09-14 01:31:50 UTC",
+      "url": "http://cdn12.malware-delivery.example/bin.sh",
+      "url_status": "offline",
+      "last_online": null,
+      "threat": "malware_download",
+      "tags": [
+        "Emotet",
+        "doc"
+      ],
+      "urlhaus_link": "https://urlhaus.abuse.ch/url/3900074/",
+      "reporter": "voti_sample"
+    }
+  ],
+  "3900070": [
+    {
+      "dateadded": "2026-09-20 14:07:42 UTC",
+      "url": "http://192.0.2.67:13839/i",
+      "url_status": "online",
+      "last_online": "2026-09-20 17:07:00 UTC",
+      "threat": "malware_download",
+      "tags": [
+        "AsyncRAT",
+        "exe"
+      ],
+      "urlhaus_link": "https://urlhaus.abuse.ch/url/3900070/",
+      "reporter": "voti_sample"
+    }
+  ],
+  "3900063": [
+    {
+      "dateadded": "2026-09-12 01:54:32 UTC",
+      "url": "https://cdn10.malware-delivery.example/bins/mozi.m",
+      "url_status": "online",
+      "last_online": "2026-09-12 04:54:00 UTC",
+      "threat": "malware_download",
+      "tags": null,
+      "urlhaus_link": "https://urlhaus.abuse.ch/url/3900063/",
+      "reporter": "voti_sample"
+    }
+  ],
+  "3900056": [
+    {
+      "dateadded": "2026-09-11 08:31:33 UTC",
+      "url": "http://198.51.100.53:23469/load.ps1",
+      "url_status": "online",
+      "last_online": "2026-09-11 11:31:00 UTC",
+      "threat": "malware_download",
+      "tags": [
+        "Mirai",
+        "elf",
+        "mips"
+      ],
+      "urlhaus_link": "https://urlhaus.abuse.ch/url/3900056/",
+      "reporter": "voti_sample"
+    }
+  ],
+  "3900055": [
+    {
+      "dateadded": "2026-09-16 22:05:29 UTC",
+      "url": "http://cdn8.malware-delivery.example/arm7",
+      "url_status": "offline",
+      "last_online": null,
+      "threat": "malware_download",
+      "tags": [
+        "Mozi",
+        "elf"
+      ],
+      "urlhaus_link": "https://urlhaus.abuse.ch/url/3900055/",
+      "reporter": "voti_sample"
+    }
+  ],
+  "3900051": [
+    {
+      "dateadded": "2026-09-23 08:48:47 UTC",
+      "url": "http://203.0.113.39:41896/sshd",
+      "url_status": "online",
+      "last_online": "2026-09-23 11:48:00 UTC",
+      "threat": "malware_download",
+      "tags": [
+        "SmokeLoader",
+        "exe"
+      ],
+      "urlhaus_link": "https://urlhaus.abuse.ch/url/3900051/",
+      "reporter": "voti_sample"
+    }
+  ],
+  "3900048": [
+    {
+      "dateadded": "2026-09-19 12:40:24 UTC",
+      "url": "http://cdn6.malware-delivery.example/payload.dll",
+      "url_status": "online",
+      "last_online": "2026-09-19 15:40:00 UTC",
+      "threat": "malware_download",
+      "tags": [
+        "Gafgyt"
+      ],
+      "urlhaus_link": "https://urlhaus.abuse.ch/url/3900048/",
+      "reporter": "voti_sample"
+    }
+  ],
+  "3900040": [
+    {
+      "dateadded": "2026-09-15 07:58:19 UTC",
+      "url": "https://192.0.2.25:58302/invoice.zip",
+      "url_status": "online",
+      "last_online": "2026-09-15 10:58:00 UTC",
+      "threat": "malware_download",
+      "tags": [
+        "32-bit",
+        "elf",
+        "arm"
+      ],
+      "urlhaus_link": "https://urlhaus.abuse.ch/url/3900040/",
+      "reporter": "voti_sample"
+    }
+  ],
+  "3900033": [
+    {
+      "dateadded": "2026-09-14 17:20:49 UTC",
+      "url": "http://cdn4.malware-delivery.example/update.exe",
+      "url_status": "offline",
+      "last_online": null,
+      "threat": "malware_download",
+      "tags": [
+        "Emotet",
+        "doc"
+      ],
+      "urlhaus_link": "https://urlhaus.abuse.ch/url/3900033/",
+      "reporter": "voti_sample"
+    }
+  ],
+  "3900026": [
+    {
+      "dateadded": "2026-09-10 17:38:12 UTC",
+      "url": "http://198.51.100.11:3604/x86_64",
+      "url_status": "online",
+      "last_online": "2026-09-10 20:38:00 UTC",
+      "threat": "malware_download",
+      "tags": [
+        "AsyncRAT",
+        "exe"
+      ],
+      "urlhaus_link": "https://urlhaus.abuse.ch/url/3900026/",
+      "reporter": "voti_sample"
+    }
+  ],
+  "3900020": [
+    {
+      "dateadded": "2026-09-24 05:45:30 UTC",
+      "url": "http://cdn2.malware-delivery.example/bin.sh",
+      "url_status": "online",
+      "last_online": "2026-09-24 08:45:00 UTC",
+      "threat": "malware_download",
+      "tags": null,
+      "urlhaus_link": "https://urlhaus.abuse.ch/url/3900020/",
+      "reporter": "voti_sample"
+    }
+  ],
+  "3900013": [
+    {
+      "dateadded": "2026-09-19 06:51:48 UTC",
+      "url": "http://203.0.113.237:26776/i",
+      "url_status": "online",
+      "last_online": "2026-09-19 09:51:00 UTC",
+      "threat": "malware_download",
+      "tags": [
+        "Mirai",
+        "elf",
+        "mips"
+      ],
+      "urlhaus_link": "https://urlhaus.abuse.ch/url/3900013/",
+      "reporter": "voti_sample"
+    }
+  ],
+  "3900007": [
+    {
+      "dateadded": "2026-09-18 08:10:14 UTC",
+      "url": "https://cdn0.malware-delivery.example/bins/mozi.m",
+      "url_status": "offline",
+      "last_online": null,
+      "threat": "malware_download",
+      "tags": [
+        "Mozi",
+        "elf"
+      ],
+      "urlhaus_link": "https://urlhaus.abuse.ch/url/3900007/",
+      "reporter": "voti_sample"
+    }
+  ]
+}
