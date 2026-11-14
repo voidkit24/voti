@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useRef, useState } from 'react';
-import { Search } from 'lucide-react';
+import { ArrowRight, Loader2, Search, Sparkles } from 'lucide-react';
 import type { TriageVerdict } from '@/types/contracts';
 import { lookupIoc } from '@/lib/api';
 import { WidgetStatus } from '@/components/common/WidgetStatus';
@@ -48,19 +48,22 @@ export function QuickLookupWidget() {
         <div className="relative flex-1">
           <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-telemetry" />
           <input
+            data-search
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Enter IP, Domain, Hash, URL, or CVE to triage..."
+            placeholder="IP, domain, URL, hash or CVE  [/]"
             aria-label="Indicator to triage"
-            className="w-full pl-9 pr-3 py-2 bg-void border border-violet-dim focus:border-violet-neon outline-none font-mono text-xs text-zinc-100 placeholder-zinc-600"
+            className="w-full h-8 pl-9 pr-3 bg-void border border-violet-dim focus:border-violet-neon outline-none font-mono text-xs text-zinc-100 placeholder-zinc-600"
           />
         </div>
         <button
           type="submit"
           disabled={loading}
-          className="px-3 py-2 bg-violet-neon hover:bg-violet-deep text-white font-mono text-xs font-bold uppercase tracking-wider disabled:opacity-50"
+          aria-label="Triage"
+          title="Triage [Enter]"
+          className="h-8 w-9 inline-flex items-center justify-center bg-violet-neon hover:bg-violet-deep text-white disabled:opacity-50"
         >
-          {loading ? '...' : 'Triage'}
+          {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <ArrowRight className="w-4 h-4" />}
         </button>
       </form>
 
@@ -70,9 +73,9 @@ export function QuickLookupWidget() {
         ) : result ? (
           <TriageDossierCard verdict={result.verdict} isLive={result.isLive} compact />
         ) : (
-          <div className="py-4 space-y-2 font-mono text-[11px] text-zinc-500">
-            <p>Paste an indicator (defanged input is fine) for a sub-25ms verdict. Try:</p>
-            <div className="flex flex-wrap gap-1.5">
+          <div className="py-3 font-mono text-[11px] text-zinc-500">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <Sparkles className="w-3.5 h-3.5 text-violet-neon/70" aria-label="Examples" />
               {EXAMPLES.map((ex) => (
                 <button
                   key={ex}

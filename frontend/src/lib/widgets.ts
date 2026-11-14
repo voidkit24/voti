@@ -1,4 +1,19 @@
 // Widget catalog and layout presets for the 12-column dashboard grid.
+import {
+  Bug,
+  Building2,
+  CalendarClock,
+  Crosshair,
+  Flame,
+  Package,
+  Radar,
+  Rss,
+  Search,
+  Server,
+  ShieldAlert,
+  Skull,
+  type LucideIcon,
+} from 'lucide-react';
 
 export interface GridPosition {
   x: number;
@@ -10,6 +25,7 @@ export interface GridPosition {
 export interface WidgetConfig {
   id: string;
   title: string;
+  icon: LucideIcon;
   /** Key of the React component rendered for this widget (see DashboardGrid). */
   component: string;
   description: string;
@@ -23,7 +39,8 @@ export interface WidgetConfig {
 export const WIDGETS: WidgetConfig[] = [
   {
     id: 'quick_lookup',
-    title: 'Quick Triage Lookup',
+    title: 'Quick Triage',
+    icon: Search,
     component: 'QuickLookupWidget',
     description: 'Embedded IOC search with verdict, score dial and rule export',
     category: 'triage',
@@ -34,7 +51,8 @@ export const WIDGETS: WidgetConfig[] = [
   },
   {
     id: 'ioc_stream',
-    title: 'Live IOC Firehose',
+    title: 'IOC Firehose',
+    icon: Radar,
     component: 'IocStreamTable',
     description: 'Server-paginated indicator table with search, type filter and defanging',
     category: 'triage',
@@ -45,7 +63,8 @@ export const WIDGETS: WidgetConfig[] = [
   },
   {
     id: 'c2_tracker',
-    title: 'Botnet C2 Alert List',
+    title: 'C2 Nodes',
+    icon: Server,
     component: 'C2TrackerWidget',
     description: 'Verified botnet command-and-control nodes with one-click block rules',
     category: 'triage',
@@ -56,7 +75,8 @@ export const WIDGETS: WidgetConfig[] = [
   },
   {
     id: 'feed_health',
-    title: 'Feed Health Matrix',
+    title: 'Feed Health',
+    icon: Rss,
     component: 'FeedHealthGrid',
     description: 'Per-feed sync status, indexed counts and ingestion latency',
     category: 'infrastructure',
@@ -67,7 +87,8 @@ export const WIDGETS: WidgetConfig[] = [
   },
   {
     id: 'malware_breakdown',
-    title: 'Malware Family Breakdown',
+    title: 'Malware Families',
+    icon: Bug,
     component: 'MalwareBreakdown',
     description: 'Top malware families across the entire indexed dataset',
     category: 'intel',
@@ -78,7 +99,8 @@ export const WIDGETS: WidgetConfig[] = [
   },
   {
     id: 'threatfox_payloads',
-    title: 'ThreatFox Payload Tracker',
+    title: 'ThreatFox Payloads',
+    icon: Package,
     component: 'ThreatFoxPayloadTracker',
     description: 'Payload delivery infrastructure and malware sample hashes from ThreatFox',
     category: 'intel',
@@ -89,7 +111,8 @@ export const WIDGETS: WidgetConfig[] = [
   },
   {
     id: 'cisa_kev',
-    title: 'CISA KEV Exploitation Watch',
+    title: 'KEV Watch',
+    icon: ShieldAlert,
     component: 'CisaKevWatch',
     description: 'Actively exploited vulnerabilities with ransomware flags',
     category: 'vulnerability',
@@ -100,7 +123,8 @@ export const WIDGETS: WidgetConfig[] = [
   },
   {
     id: 'kev_countdown',
-    title: 'KEV Due Date Countdown',
+    title: 'KEV Deadlines',
+    icon: CalendarClock,
     component: 'KevDueDateCountdown',
     description: 'Remediation deadlines, overdue and upcoming',
     category: 'vulnerability',
@@ -111,7 +135,8 @@ export const WIDGETS: WidgetConfig[] = [
   },
   {
     id: 'cve_vendors',
-    title: 'CVE Vendor Breakdown',
+    title: 'KEV Vendors',
+    icon: Building2,
     component: 'CveVendorBreakdown',
     description: 'Vendors with the most actively exploited vulnerabilities',
     category: 'vulnerability',
@@ -132,6 +157,7 @@ export interface LayoutItem extends GridPosition {
 
 export interface PresetDef {
   name: string;
+  icon: LucideIcon;
   description: string;
   layout: LayoutItem[];
 }
@@ -139,6 +165,7 @@ export interface PresetDef {
 export const PRESETS: Record<PresetName, PresetDef> = {
   soc_triage: {
     name: 'Active SOC Triage',
+    icon: Crosshair,
     description: 'Quick Lookup at top, Live IOC firehose and the C2 botnet alert list.',
     layout: [
       { i: 'quick_lookup', x: 0, y: 0, w: 5, h: 12 },
@@ -148,6 +175,7 @@ export const PRESETS: Record<PresetName, PresetDef> = {
   },
   ransomware_watch: {
     name: 'Ransomware & C2 Watch',
+    icon: Skull,
     description: 'Malware family breakdown, ThreatFox payload tracker and botnet nodes.',
     layout: [
       { i: 'malware_breakdown', x: 0, y: 0, w: 4, h: 13 },
@@ -157,6 +185,7 @@ export const PRESETS: Record<PresetName, PresetDef> = {
   },
   kev_hotlist: {
     name: 'Vulnerability / KEV Hotlist',
+    icon: Flame,
     description: 'CISA KEV exploitation watch, due date countdowns and CVE vendor breakdown.',
     layout: [
       { i: 'cisa_kev', x: 0, y: 0, w: 7, h: 17 },

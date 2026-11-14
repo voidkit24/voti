@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { moveElement, verticalCompactor, type LayoutItem as RGLItem } from 'react-grid-layout';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import {
   DEFAULT_PRESET,
@@ -23,6 +24,8 @@ export interface LayoutState {
   maximizedWidget: string | null;
   /** Per-widget refresh counters bumped by the tile refresh button (not persisted). */
   refreshTokens: Record<string, number>;
+  /** Tile with keyboard focus (not persisted). */
+  focusedWidget: string | null;
   /** Search pushed into the IOC firehose by other widgets (not persisted). */
   firehoseQuery: { q: string; nonce: number } | null;
 
@@ -32,6 +35,11 @@ export interface LayoutState {
   setLocked: (locked: boolean) => void;
   setMaximized: (widgetId: string | null) => void;
   refreshWidget: (widgetId: string) => void;
+  setFocused: (widgetId: string | null) => void;
+  /** Keyboard move: horizontal steps by one column, vertical swaps with the neighbouring tile. */
+  moveWidget: (widgetId: string, dir: 'left' | 'right' | 'up' | 'down') => void;
+  /** Keyboard resize by one grid unit, respecting the widget's minimums. */
+  resizeWidget: (widgetId: string, dw: number, dh: number) => void;
   /** Shows the IOC firehose (adding it if hidden) filtered by q. */
   searchFirehose: (q: string) => void;
   exportLayoutJson: () => string;
@@ -85,6 +93,47 @@ export const useLayoutStore = create<LayoutState>()(
       maximizedWidget: null,
       refreshTokens: {},
       firehoseQuery: null,
+      focusedWidget: null,
+
+      setFocused: (widgetId) => set({ focusedWidget: widgetId }),
+
+      moveWidget: (widgetId, dir) => {
+        const lg = get().layouts.lg;
+        const item = lg.find((l) => l.i === widgetId);
+        if (!item || get().locked) return;
+        let x = item.x;
+        let y = item.y;
+        const overlapsX = (o: LayoutItem) => o.i !== item.i && o.x < item.x + item.w && item.x < o.x + o.w;
+        if (dir === 'left') x = Math.max(0, item.x - 1);
+        if (dir === 'right') x = Math.min(COLS - item.w, item.x + 1);
+        if (dir === 'up') {
+          const above = lg.filter((o) => overlapsX(o) && o.y + o.h <= item.y).sort((a, b) => b.y - a.y)[0];
+          if (!above) return;
+          y = above.y;
+        }
+        if (dir === 'down') {
+          const below = lg.filter((o) => overlapsX(o) && o.y >= item.y + item.h).sort((a, b) => a.y - b.y)[0];
+          if (!below) return;
+          y = below.y + below.h;
+        }
+        if (x === item.x && y === item.y) return;
+        const working: RGLItem[] = lg.map((l) => ({ ...l }));
+        const target = working.find((l) => l.i === widgetId)!;
+        const moved = moveElement(working, target, x, y, true, false, 'vertical', COLS);
+        get().updateLayout(verticalCompactor.compact(moved, COLS) as LayoutItem[]);
+      },
+
+      resizeWidget: (widgetId, dw, dh) => {
+        const cfg = WIDGET_BY_ID[widgetId];
+        const lg = get().layouts.lg;
+        const item = lg.find((l) => l.i === widgetId);
+        if (!item || !cfg || get().locked) return;
+        const w = Math.min(Math.max(item.w + dw, cfg.minW ?? 1), COLS - item.x);
+        const h = Math.min(Math.max(item.h + dh, cfg.minH ?? 1), 60);
+        if (w === item.w && h === item.h) return;
+        const resized: RGLItem[] = lg.map((l) => (l.i === widgetId ? { ...l, w, h } : { ...l }));
+        get().updateLayout(verticalCompactor.compact(resized, COLS) as LayoutItem[]);
+      },
 
       setPreset: (presetName) => {
         if (!(presetName in PRESETS)) return;

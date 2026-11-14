@@ -35,6 +35,13 @@ export function fmtNum(n: number): string {
   return NUM.format(n);
 }
 
+const COMPACT = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 });
+
+/** Short number for dense chips: 24070 -> "24.1K". */
+export function fmtCompact(n: number): string {
+  return COMPACT.format(n);
+}
+
 /** Relative time ("5m ago"); returns fallback for missing or invalid input. */
 export function formatTimeAgo(iso: string | null | undefined, fallback = 'never'): string {
   if (!iso) return fallback;

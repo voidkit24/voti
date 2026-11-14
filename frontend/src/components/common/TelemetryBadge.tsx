@@ -1,48 +1,30 @@
 import React from 'react';
+import type { LucideIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface TelemetryBadgeProps {
+  icon: LucideIcon;
+  value: string;
+  /** Tooltip text explaining the metric. */
   label: string;
-  value: string | number;
-  unit?: string;
-  statusDot?: 'healthy' | 'warning' | 'alert' | 'offline';
+  tone?: 'default' | 'good' | 'warn';
   className?: string;
 }
 
-export function TelemetryBadge({
-  label,
-  value,
-  unit,
-  statusDot,
-  className,
-}: TelemetryBadgeProps) {
-  const dotColor = {
-    healthy: 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.6)]',
-    warning: 'bg-yellow-400 shadow-[0_0_8px_rgba(250,204,21,0.6)]',
-    alert: 'bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.7)]',
-    offline: 'bg-zinc-500',
-  }[statusDot || 'healthy'];
-
+/** Compact icon + value telemetry chip; the label lives in the tooltip. */
+export function TelemetryBadge({ icon: Icon, value, label, tone = 'default', className }: TelemetryBadgeProps) {
   return (
-    <div
-      className={cn(
-        'flex items-center gap-2.5 px-3 py-1.5 bg-[#090710] border border-[rgba(168,85,247,0.2)]',
-        'hover:border-[#a855f7]/40 transition-colors',
-        className
-      )}
+    <span
+      data-tip={label}
+      tabIndex={0}
+      aria-label={`${label}: ${value}`}
+      className={cn('inline-flex items-center gap-1.5 h-8 px-2 font-mono text-xs text-zinc-200 border border-transparent hover:border-violet-dim outline-none focus-visible:border-violet-neon', className)}
     >
-      {statusDot && (
-        <span className={cn('w-2 h-2 rounded-full animate-pulse', dotColor)} />
-      )}
-      <div className="flex flex-col">
-        <span className="font-mono text-[9px] uppercase tracking-wider text-zinc-500">
-          {label}
-        </span>
-        <div className="flex items-baseline gap-1 font-mono">
-          <span className="text-xs font-bold text-zinc-100">{value}</span>
-          {unit && <span className="text-[10px] text-zinc-400">{unit}</span>}
-        </div>
-      </div>
-    </div>
+      <Icon
+        className={cn('w-3.5 h-3.5', tone === 'good' ? 'text-emerald-400' : tone === 'warn' ? 'text-amber-400' : 'text-violet-neon')}
+        aria-hidden
+      />
+      {value}
+    </span>
   );
 }

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { Hash, Link2 } from 'lucide-react';
 import { fetchIndicators } from '@/lib/api';
 import { usePolledQuery } from '@/lib/hooks';
 import { cn, defangIndicator, formatTimeAgo, typeLabel, fmtNum } from '@/lib/utils';
@@ -10,8 +11,8 @@ import { DemoBadge, WidgetStatus } from '@/components/common/WidgetStatus';
 import type { WidgetProps } from './types';
 
 const VIEWS = [
-  { id: 'payload_delivery', label: 'Delivery Infrastructure' },
-  { id: 'malware_payload', label: 'Payload Hashes' },
+  { id: 'payload_delivery', label: 'Delivery', title: 'Payload delivery domains and URLs', icon: Link2 },
+  { id: 'malware_payload', label: 'Hashes', title: 'Malware sample hashes', icon: Hash },
 ] as const;
 
 /** ThreatFox payload tracker: delivery domains/URLs and malware sample hashes. */
@@ -35,12 +36,13 @@ export function ThreatFoxPayloadTracker({ refreshToken, onInvestigate }: WidgetP
               role="tab"
               aria-selected={view === v.id}
               onClick={() => setView(v.id)}
+              title={v.title}
               className={cn(
-                'px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider border-b-2',
+                'inline-flex items-center gap-1.5 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider border-b-2',
                 view === v.id ? 'border-violet-neon text-violet-100 font-bold' : 'border-transparent text-zinc-500 hover:text-zinc-300',
               )}
             >
-              {v.label}
+              <v.icon className="w-3.5 h-3.5" /> {v.label}
             </button>
           ))}
         </div>

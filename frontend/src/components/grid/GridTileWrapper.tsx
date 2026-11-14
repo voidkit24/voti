@@ -12,6 +12,17 @@ import { WIDGET_COMPONENTS } from './widgetComponents';
 const USES_KEV = new Set(['cisa_kev', 'kev_countdown', 'cve_vendors']);
 const USES_STATS = new Set(['feed_health']);
 
+/** Refreshes one widget, including the shared polls it depends on. */
+export function useRefreshWidget() {
+  const { refreshCves, refreshStats } = useDashboardData();
+  const refreshWidget = useLayoutStore((s) => s.refreshWidget);
+  return (id: string) => {
+    refreshWidget(id);
+    if (USES_KEV.has(id)) refreshCves();
+    if (USES_STATS.has(id)) refreshStats();
+  };
+}
+
 interface GridTileWrapperProps {
   id: string;
   onInvestigate: (ioc: string) => void;
@@ -19,53 +30,60 @@ interface GridTileWrapperProps {
   maximized?: boolean;
 }
 
-/** Rough-edged widget tile: drag handle + title on the left, refresh / maximize / hide on the right. */
+/**
+ * Widget tile: drag handle, icon and title on the left; refresh / maximize /
+ * hide appear on hover or keyboard focus. The tile itself is focusable so
+ * tile shortcuts (M, X, R, arrows) know their target.
+ */
 export function GridTileWrapper({ id, onInvestigate, maximized = false }: GridTileWrapperProps) {
   const cfg = WIDGET_BY_ID[id];
   const locked = useLayoutStore((s) => s.locked);
+  const focused = useLayoutStore((s) => s.focusedWidget === id);
   const refreshToken = useLayoutStore((s) => s.refreshTokens[id] ?? 0);
-  const { refreshWidget, setMaximized, toggleWidget } = useLayoutStore.getState();
-  const { refreshCves, refreshStats } = useDashboardData();
+  const { setMaximized, toggleWidget, setFocused } = useLayoutStore.getState();
+  const refresh = useRefreshWidget();
   if (!cfg) return null;
   const Widget = WIDGET_COMPONENTS[cfg.component];
-
-  const onRefresh = () => {
-    refreshWidget(id);
-    if (USES_KEV.has(id)) refreshCves();
-    if (USES_STATS.has(id)) refreshStats();
-  };
-
+  const Icon = cfg.icon;
   const btn = 'p-1 text-zinc-500 hover:text-telemetry hover:bg-void-hover transition-colors';
 
   return (
     <section
-      aria-label={cfg.title}
+      tabIndex={0}
+      data-widget-id={id}
+      aria-label={`${cfg.title} widget`}
+      onFocus={() => setFocused(id)}
+      onMouseDown={() => setFocused(id)}
       className={cn(
-        'h-full flex flex-col bg-void-surface border border-violet-dim hover:border-violet-bright transition-colors',
-        'border-t-2 border-t-violet-neon/60',
+        'group h-full flex flex-col bg-void-surface border border-violet-dim transition-[border-color,box-shadow] outline-none',
+        'hover:border-violet-bright',
+        focused && 'border-violet-neon shadow-[0_0_0_1px_rgba(168,85,247,0.6),0_0_24px_rgba(168,85,247,0.2)]',
         maximized && 'border-violet-neon shadow-[0_0_50px_rgba(168,85,247,0.35)]',
       )}
     >
-      <header className="flex items-center justify-between gap-2 pl-1 pr-1.5 py-1 bg-void-deep border-b border-violet-dim select-none">
+      <header className="flex items-center justify-between gap-2 h-8 pl-1 pr-1 border-b border-violet-dim/70 select-none">
         <div
           className={cn(
-            'tile-drag-handle flex items-center gap-1.5 min-w-0 flex-1 py-0.5',
+            'tile-drag-handle flex items-center gap-1.5 min-w-0 flex-1 h-full',
             !locked && !maximized ? 'cursor-grab active:cursor-grabbing' : 'cursor-default',
           )}
-          title={locked ? cfg.title : 'Drag to move'}
         >
-          <GripVertical className={cn('w-4 h-4 shrink-0', locked || maximized ? 'text-zinc-700' : 'text-violet-neon')} />
-          <h2 className="font-mono text-[11px] font-bold uppercase tracking-wider text-zinc-200 truncate">{cfg.title}</h2>
+          <GripVertical
+            className={cn('w-3.5 h-3.5 shrink-0 transition-opacity', locked || maximized ? 'opacity-0' : 'text-violet-neon/60 opacity-40 group-hover:opacity-100')}
+            aria-hidden
+          />
+          <Icon className="w-3.5 h-3.5 shrink-0 text-violet-neon" aria-hidden />
+          <h2 className="font-mono text-[11px] font-semibold tracking-wide text-zinc-200 truncate">{cfg.title}</h2>
         </div>
-        <div className="flex items-center gap-0.5 shrink-0">
-          <button type="button" onClick={onRefresh} className={btn} title="Refresh widget" aria-label={`Refresh ${cfg.title}`}>
+        <div className={cn('flex items-center shrink-0 transition-opacity', focused || maximized ? 'opacity-100' : 'opacity-0 group-hover:opacity-100 focus-within:opacity-100')}>
+          <button type="button" onClick={() => refresh(id)} className={btn} title="Refresh [R]" aria-label={`Refresh ${cfg.title}`}>
             <RotateCw className="w-3.5 h-3.5" />
           </button>
           <button
             type="button"
             onClick={() => setMaximized(maximized ? null : id)}
             className={btn}
-            title={maximized ? 'Restore' : 'Maximize'}
+            title={maximized ? 'Restore [M]' : 'Maximize [M]'}
             aria-label={maximized ? `Restore ${cfg.title}` : `Maximize ${cfg.title}`}
           >
             {maximized ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
@@ -74,14 +92,14 @@ export function GridTileWrapper({ id, onInvestigate, maximized = false }: GridTi
             type="button"
             onClick={() => toggleWidget(id, false)}
             className="p-1 text-zinc-500 hover:text-red-400 hover:bg-red-950/40 transition-colors"
-            title="Hide widget"
+            title="Hide [X]"
             aria-label={`Hide ${cfg.title}`}
           >
             <X className="w-3.5 h-3.5" />
           </button>
         </div>
       </header>
-      <div className="flex-1 min-h-0 p-3 overflow-hidden flex flex-col">
+      <div className="flex-1 min-h-0 p-2.5 overflow-hidden flex flex-col">
         {Widget ? <Widget refreshToken={refreshToken} onInvestigate={onInvestigate} /> : null}
       </div>
     </section>

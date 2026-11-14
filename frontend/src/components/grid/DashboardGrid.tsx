@@ -62,7 +62,7 @@ export function DashboardGrid({ onInvestigate, onOpenCatalog }: DashboardGridPro
   };
 
   return (
-    <div ref={containerRef} className={cn('relative min-h-[60vh] transition-colors', editable && 'bg-edit-dots outline outline-1 outline-dashed outline-violet-dim/40')}>
+    <div ref={containerRef} className={cn('relative min-h-[60vh] transition-colors', editable && 'bg-edit-dots')}>
       {lg.length === 0 && (
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 font-mono text-xs text-zinc-500">
           <LayoutGrid className="w-8 h-8 text-violet-neon/60" />

@@ -4,6 +4,7 @@ import React, { useMemo, useState } from 'react';
 import { Calendar, ExternalLink, Flame, Search } from 'lucide-react';
 import { useDashboardData } from '@/lib/dashboardData';
 import { useDebounced } from '@/lib/hooks';
+import { cn } from '@/lib/utils';
 import { daysUntil, fmtNum } from '@/lib/utils';
 import { DemoBadge, WidgetStatus } from '@/components/common/WidgetStatus';
 import type { WidgetProps } from './types';
@@ -33,18 +34,27 @@ export function CisaKevWatch({ onInvestigate }: WidgetProps) {
         <div className="relative flex-1 min-w-[160px]">
           <Search className="w-3 h-3 absolute left-2.5 top-1/2 -translate-y-1/2 text-zinc-500" />
           <input
+            data-search
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search CVE, vendor, product..."
+            placeholder="Search  [/]"
             aria-label="Search KEV"
-            className="w-full pl-7 pr-2 py-1.5 bg-void-deep border border-violet-dim focus:border-violet-neon outline-none text-[11px] font-mono text-zinc-200"
+            className="w-full h-7 pl-7 pr-2 bg-void-deep border border-violet-dim focus:border-violet-neon outline-none text-[11px] font-mono text-zinc-200"
           />
         </div>
-        <label className="flex items-center gap-1.5 text-[11px] font-mono text-zinc-400 cursor-pointer select-none">
-          <input type="checkbox" checked={ransomwareOnly} onChange={(e) => setRansomwareOnly(e.target.checked)} className="accent-red-500" />
-          Ransomware only
-        </label>
-        <span className="font-mono text-[11px] text-zinc-500">{fmtNum(filtered.length)} CVEs</span>
+        <button
+          type="button"
+          onClick={() => setRansomwareOnly((r) => !r)}
+          aria-pressed={ransomwareOnly}
+          title={ransomwareOnly ? 'Showing ransomware-linked only' : 'Show ransomware-linked only'}
+          className={cn(
+            'h-7 w-7 inline-flex items-center justify-center border',
+            ransomwareOnly ? 'border-red-500/70 bg-red-950/40 text-red-400' : 'border-violet-dim/70 text-zinc-500 hover:text-red-400',
+          )}
+        >
+          <Flame className="w-3.5 h-3.5" />
+        </button>
+        <span className="font-mono text-[11px] text-zinc-500" title="Matching CVEs">{fmtNum(filtered.length)}</span>
         <DemoBadge show={!isLive} />
       </div>
 

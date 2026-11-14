@@ -53,7 +53,7 @@ body {
 
 /* Purple dot pattern shown behind the grid while the layout is editable */
 .bg-edit-dots {
-  background-image: radial-gradient(rgba(168, 85, 247, 0.28) 1px, transparent 1.2px);
+  background-image: radial-gradient(rgba(168, 85, 247, 0.14) 1px, transparent 1.2px);
   background-size: 18px 18px;
 }
 
@@ -95,4 +95,33 @@ body {
 }
 .react-grid-item.react-draggable-dragging > div {
   box-shadow: 0 0 30px rgba(168, 85, 247, 0.35);
+}
+
+/* --- Icon tooltips: <button data-tip="Label"> ---------------------------- */
+[data-tip] {
+  position: relative;
+}
+[data-tip]:hover::after,
+[data-tip]:focus-visible::after {
+  content: attr(data-tip);
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  padding: 3px 7px;
+  white-space: nowrap;
+  font: 500 10px/1.4 var(--font-mono);
+  letter-spacing: 0.04em;
+  color: #e9d5ff;
+  background: #0c0a14;
+  border: 1px solid rgba(168, 85, 247, 0.6);
+  box-shadow: 0 0 12px rgba(168, 85, 247, 0.25);
+  pointer-events: none;
+}
+[data-tip-align="right"]:hover::after,
+[data-tip-align="right"]:focus-visible::after {
+  left: auto;
+  right: 0;
+  transform: none;
 }
