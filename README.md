@@ -124,7 +124,7 @@ Want to check them yourself? Run `cd backend && go test -run XXX -bench . ./test
 ### With Docker Compose
 
 ```bash
-git clone https://github.com/MrWaifu24/voti.git
+git clone https://github.com/voidkit24/voti.git
 cd voti
 cp .env.example .env        # every key in here is optional
 docker compose up --build
